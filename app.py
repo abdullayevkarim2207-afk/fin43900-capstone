@@ -21,11 +21,11 @@ def render_header():
     st.html("""
     <style>
         .stMainBlockContainer {max-width: 1160px; padding-top: 3rem; padding-bottom: 2rem}
-        .meridian-header {background: #14263d; color: #fff; padding: 1.6rem 2rem;
+        .meridian-header {background: #14263d; color: #fff; padding: 1.2rem 1.6rem;
                           border-radius: 1rem; border-left: 6px solid #59c5ae;}
         .meridian-header p {margin: 0; color: #d7e3f0; font-size: .95rem;}
         .meridian-header h1 {color: #fff; font-size: clamp(1.9rem, 4vw, 2.8rem);
-                             line-height: 1.12; padding: .35rem 0 .5rem;}
+                             line-height: 1.12; margin: 0; padding: .35rem 0 .5rem;}
         [data-testid="stMetric"] {padding: .8rem 1rem; background: #fff;
                                  border: 1px solid #dde5ee; border-radius: .7rem;}
         [data-testid="stMetricValue"] {font-size: 1.65rem;}
@@ -102,7 +102,7 @@ def render_analysis(result):
         low = result["scenarios"][0]
         observed = {
             "base_upside": f"{result['scenarios'][1]['ford_price_change']:+.1%}",
-            "low_value_floor": f"${low['value_per_share']:.4f} vs ${result['price']:.2f}",
+            "low_value_floor": f"USD {low['value_per_share']:.4f} vs {result['price']:.2f}",
             "incremental_loss_budget": f"{max(0.0, -low['incremental_portfolio_effect']) * 10000:.1f} bp loss",
             "reserve_floor": f"{result['candidate_weights']['SGOV']:.0%} SGOV",
         }
