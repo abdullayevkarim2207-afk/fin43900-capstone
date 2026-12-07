@@ -1,0 +1,15 @@
+item,location_or_url,title,duration_or_as_of,timestamp_index,access_checked,notes
+Repository,https://github.com/abdullayevkarim2207-afk/fin43900-capstone,Meridian Ford allocation screen,,,Private; instructor access pending,Invite instructional team or confirm a public release before submission
+README,https://github.com/abdullayevkarim2207-afk/fin43900-capstone/blob/main/README.md,Local setup and operation,,,Private; instructor access pending,README.md
+Runnable application,https://github.com/abdullayevkarim2207-afk/fin43900-capstone/blob/main/app.py,Streamlit app,,,Private; instructor access pending,app.py
+Visible executed output,https://github.com/abdullayevkarim2207-afk/fin43900-capstone/blob/main/visible-output.json,Saved baseline,2026-09-24 historical reference,,Private; instructor access pending,visible-output.json
+Decision memo,https://github.com/abdullayevkarim2207-afk/fin43900-capstone/blob/main/docs/decision-memo.md,Meridian Foundation Reserve committee memo,,,Private; instructor access pending,docs/decision-memo.md
+Validation and AI use,https://github.com/abdullayevkarim2207-afk/fin43900-capstone/blob/main/docs/validation-and-ai-use.md,Validation and lineage,,,Private; instructor access pending,docs/validation-and-ai-use.md
+AI component,https://github.com/abdullayevkarim2207-afk/fin43900-capstone/blob/main/ai_review.py,Purdue diligence request and guard,,,Private; instructor access pending,"ai_review.py::build_prompt, ::request_review, ::validate_review; app.py records analyst disposition"
+Video 1,,Building the system with AI,6:00 maximum,,,Pending capstone recording and YouTube captions
+Transcript Video 1,,Transcript,,,,Pending capstone recording and YouTube captions
+Video 2,,Technical overview,10:00 maximum,,,Pending capstone recording and YouTube captions
+Transcript Video 2,,Transcript,,,,Pending capstone recording and YouTube captions
+Video 3,,Committee presentation,8:00 maximum,,,Pending capstone recording and YouTube captions
+Transcript Video 3,,Transcript,,,,Pending capstone recording and YouTube captions
+Launch post,https://github.com/abdullayevkarim2207-afk/fin43900-capstone/blob/main/docs/launch-post.md,Ford paper-portfolio decision,,,Private; instructor access pending,docs/launch-post.md

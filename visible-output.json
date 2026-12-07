@@ -1,0 +1,104 @@
+{
+  "price_reference_date": "2026-09-24",
+  "input_type": "Saved reference",
+  "price": 12.86,
+  "scenarios": [
+    {
+      "case": "Low",
+      "value_per_share": 12.286805277255135,
+      "ford_price_change": -0.04457190690084478,
+      "incremental_portfolio_effect": -0.002228595345042239
+    },
+    {
+      "case": "Base",
+      "value_per_share": 18.205979352997463,
+      "ford_price_change": 0.41570601500757887,
+      "incremental_portfolio_effect": 0.020785300750378946
+    },
+    {
+      "case": "High",
+      "value_per_share": 26.27129576560927,
+      "ford_price_change": 1.042869033095589,
+      "incremental_portfolio_effect": 0.05214345165477945
+    }
+  ],
+  "gates": {
+    "base_upside": true,
+    "low_value_floor": false,
+    "incremental_loss_budget": true,
+    "reserve_floor": true
+  },
+  "maximum_paper_weight": 0.0,
+  "screen_action": "Defer the Ford tilt",
+  "benchmark_weights": {
+    "SGOV": 0.65,
+    "VT": 0.35,
+    "F": 0.0
+  },
+  "candidate_weights": {
+    "SGOV": 0.65,
+    "VT": 0.3,
+    "F": 0.05
+  },
+  "policy": {
+    "minimum_base_upside": 0.15,
+    "minimum_reserve_weight": 0.03,
+    "maximum_incremental_loss": 0.0025,
+    "low_value_strictly_above_price": true
+  },
+  "valuation_inputs": {
+    "Low": {
+      "adjusted_fcf_usd_millions": 6000.0,
+      "ford_credit_distributions_usd_millions": 2000.0,
+      "fcff_growth": [
+        0.0,
+        0.01,
+        0.02,
+        0.02,
+        0.02
+      ],
+      "wacc": 0.11,
+      "terminal_growth": 0.02,
+      "ford_credit_book_multiple": 0.8
+    },
+    "Base": {
+      "adjusted_fcf_usd_millions": 6500.0,
+      "ford_credit_distributions_usd_millions": 1875.0,
+      "fcff_growth": [
+        0.0,
+        0.03,
+        0.03,
+        0.03,
+        0.02
+      ],
+      "wacc": 0.1,
+      "terminal_growth": 0.025,
+      "ford_credit_book_multiple": 1.0
+    },
+    "High": {
+      "adjusted_fcf_usd_millions": 7000.0,
+      "ford_credit_distributions_usd_millions": 1875.0,
+      "fcff_growth": [
+        0.0,
+        0.05,
+        0.04,
+        0.03,
+        0.03
+      ],
+      "wacc": 0.09,
+      "terminal_growth": 0.03,
+      "ford_credit_book_multiple": 1.2
+    }
+  },
+  "base_terminal_value_share": 0.7030032491423948,
+  "base_equity_bridge_usd_millions": {
+    "industrial_ev": 75504.59184557691,
+    "excess_company_cash": 8684.0,
+    "company_debt": 21919.0,
+    "ford_credit_equity": 14800.0,
+    "pension_and_opeb_deficit": 4600.0,
+    "noncontrolling_interest": 28.0,
+    "common_equity": 72441.59184557691,
+    "value_per_share": 18.205979352997463
+  }
+}
