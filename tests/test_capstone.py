@@ -79,3 +79,12 @@ class ReviewTests(unittest.TestCase):
         app.text_area[2].set_value("Report both total losses and the difference under the same shock.")
         app.run()
         self.assertIn("Revise", app.info[0].value)
+
+    def test_saved_manual_review_uses_the_exact_baseline_prompt(self):
+        app = AppTest.from_file(str(Path("app.py").resolve()), default_timeout=20).run()
+        next(button for button in app.button if button.label == "Replay saved manual review").click().run()
+        self.assertFalse(app.exception)
+        self.assertFalse(app.error)
+        self.assertTrue(any("Saved manual review replay" in caption.value for caption in app.caption))
+        self.assertEqual(list(app.selectbox[0].options), ["Accept", "Modify", "Reject"])
+        self.assertIn("Defer", app.info[0].value)

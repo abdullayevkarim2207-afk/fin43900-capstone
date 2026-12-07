@@ -1,0 +1,92 @@
+FIN43900 CAPSTONE — VIDEO 3 · COMMITTEE PRESENTATION · TARGET 5:15, MAXIMUM 8:00
+
+QUESTION ANSWERED
+Ask the committee to retain the paper benchmark and defer system-use
+approval.
+
+BEFORE RECORDING
+1. Open the live app at http://127.0.0.1:8510 and run the saved $12.86 case.
+2. Put your camera in a corner and keep your face visible. Zoom in until
+   the scenario values and basis points are easy to read.
+3. Open these GitHub tabs in order:
+   Decision memo
+   https://github.com/abdullayevkarim2207-afk/fin43900-capstone/blob/main/docs/decision-memo.md
+   Saved baseline
+   https://github.com/abdullayevkarim2207-afk/fin43900-capstone/blob/main/visible-output.json
+   Validation and AI use
+   https://github.com/abdullayevkarim2207-afk/fin43900-capstone/blob/main/docs/validation-and-ai-use.md
+4. When a passage asks you to show the AI result, scroll to System review
+   and click Replay saved manual review on the baseline. Name the actual
+   route and record your own disposition before describing it.
+5. Brackets are cues. Fill them in with what actually happened.
+
+============================================================================
+0:00–0:20  SHOW
+Open on the live app with your face visible and click Run screen.
+
+SAY
+I used OpenAI Codex to help build and test this integration. The app also
+uses generative AI for committee diligence. The analysis and decision are
+mine. This is for education, not investment advice.
+
+============================================================================
+0:20–1:00  SHOW
+Point at the Ford ceiling and benchmark. State both decisions.
+
+SAY
+My recommendation is to defer the Ford tilt and keep the 65 percent SGOV, 35
+percent VT paper benchmark for three monthly review cycles, with zero client
+capital. My second recommendation is to defer approval of the system for
+decision use until the diligence and source checks are complete.
+
+============================================================================
+1:00–2:15  SHOW
+Point to low, base and high scenario rows and the failed low-case gate.
+
+SAY
+Against the 12-dollar-and-86-cent historical reference, the Ford cases are
+12 dollars and 29 cents, 18 dollars and 21 cents, and 26 dollars and 27
+cents. At a proposed five-percent Ford weight, the isolated benchmark-
+relative effects are about minus 22, plus 208, and plus 521 basis points.
+The base clears the 15 percent upside hurdle. The low case stays within the
+25-basis-point isolated loss budget, but its value is below the quote. That
+is the binding entry rule at this snapshot.
+
+============================================================================
+2:15–3:05  SHOW
+Show System review and the outstanding diligence question.
+
+SAY
+The screen holds the other sleeves flat. It cannot tell us how much the
+portfolio would lose when Ford and VT fall together or when Ford might reach
+modeled value. The saved benchmark also comes from an estimation window that
+proved unstable in Project 2. For system approval I want a documented joint
+stress, an independently checked price and valuation bridge, an independent
+cold run, and a disposition of the AI-generated diligence item. [Show the
+item you actually reviewed and what evidence would close it.]
+
+============================================================================
+3:05–4:45  SHOW
+Show the memo and point at the monitoring and reversal conditions.
+
+SAY
+I would reopen a trial of up to five percent only after a refreshed quote is
+below the low valuation, the base still implies at least 15 percent upside,
+incremental downside is within 25 basis points, the reserve remains at least
+three percent, and the joint stress and diligence response are accepted. If
+any condition fails during the trial, the next paper review brings Ford back
+to zero. Each monthly review gets a dated snapshot and a recorded decision.
+Any eventual system approval would cover the paper review process.
+
+============================================================================
+4:45–5:15  SHOW
+Return to the live app for the vote request.
+
+SAY
+I am asking for two decisions today. Retain the current paper benchmark for
+three monthly reviews. Defer approval of the system until the committee has
+the evidence to reconsider it.
+
+AFTER RECORDING
+Upload as Unlisted or Public, enable captions, and correct the financial
+terms and numbers. Send the YouTube link and corrected spoken transcript.

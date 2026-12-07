@@ -22,7 +22,8 @@ python -m streamlit run app.py
 
 Open the local URL printed in the terminal. The saved historical price is
 USD 12.86. The screen should show a 0% Ford ceiling and a failed low-value
-floor. Run `python decision.py` for the same calculation in JSON and
+floor. The valuation chart marks the comparison price with a dashed line.
+Run `python decision.py` for the same calculation in JSON and
 `python -m unittest discover -s tests -v` for the checks.
 [Saved baseline](visible-output.json)
 
@@ -32,7 +33,8 @@ and a model available to it. The template lists variable names. The app does
 not read an `.env` file. If the API fails, copy the exact application prompt,
 obtain a response through the manual protocol, paste it into the app, and
 enter the model shown by the review tool, then save the exact response and your own disposition using **Download review record**. A schema pass still
-requires a human evidence check. [Purdue RCAC API guide](https://docs.rcac.purdue.edu/services/genai/api/)
+requires a human evidence check. On the saved USD 12.86 case, use **Replay
+saved manual review** to rehearse with the documented response. [Purdue RCAC API guide](https://docs.rcac.purdue.edu/services/genai/api/)
 
 ## Reuse and data flow
 
@@ -49,3 +51,4 @@ requires a human evidence check. [Purdue RCAC API guide](https://docs.rcac.purdu
   stays deferred pending that review, then the app asks for revisions based
   on the accepted diligence item.
 - [Decision memo](docs/decision-memo.md) · [Validation and AI use](docs/validation-and-ai-use.md) · [Manifest](manifest.csv)
+- [Recording scripts](docs/recording-guide.md)
