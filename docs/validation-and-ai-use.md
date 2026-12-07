@@ -78,5 +78,7 @@ retry succeeded. The first app harness run exceeded its default three-second
 startup timeout. The tests now allow a cold start up to twenty seconds.
 The resulting nine tests passed, including browserless app startup,
 shared-price failure, and the dependence of the system-use recommendation
-on a completed analyst disposition. An independent human cold run remains
-open.
+on a completed analyst disposition. A clean clone of the uploaded build
+reproduced the saved baseline byte for byte, replayed the manual review
+guard, and passed the same nine tests. The local Streamlit health endpoint
+also responded successfully. An independent human cold run remains open.

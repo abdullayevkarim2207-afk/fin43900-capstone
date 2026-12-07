@@ -7,6 +7,13 @@ notifications. Keep keys and account screens out of frame. Replace bracketed
 notes with what actually happened before you record. The finished videos
 need their own corrected transcripts.
 
+For the manual review demo, open [the saved response](ai-review-baseline.json).
+Copy the object shown in `parsed_review` into the app's manual review box
+to rehearse the guard. For a recorded evidence run, paste the exact
+`raw_output` text with the JSON escaping decoded. The response used
+OpenAI Codex as the fallback model. Inspect the weights and record your own
+disposition before describing it on camera.
+
 ## Video 1 · How I built it with AI · target 4:20, maximum 6:00
 
 | Time | Show and point out |

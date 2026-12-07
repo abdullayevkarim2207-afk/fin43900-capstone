@@ -1,4 +1,4 @@
-I used OpenAI Codex to help integrate, test, and draft the presentation of the analysis. The app is wired for Purdue GenAI Studio diligence review.
+I used OpenAI Codex to help integrate and test the system, draft this memo, and generate a manual diligence response. The app also supports Purdue GenAI Studio for the diligence review.
 
 The analysis and decision are mine. Education, not investment advice.
 
