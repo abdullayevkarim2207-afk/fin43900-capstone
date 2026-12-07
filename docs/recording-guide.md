@@ -9,15 +9,21 @@ screen action, supporting links and timing.
 | Technical overview | 6:00 | 10:00 | [Video 2 script](video-2-recording-script.txt) |
 | Committee presentation | 5:15 | 8:00 | [Video 3 script](video-3-recording-script.txt) |
 
-Keep your face visible in a corner throughout. Video 3 starts with the
-live app running. Leave the comparison price at the saved USD 12.86 for
-the committee opening. Video 2 deliberately enters zero to show the
+Keep your face visible in a corner throughout. Reload the live app for a
+fresh session before Video 3. Start on the committee brief at the saved
+USD 12.86 comparison price, with both decisions visible. Video 2 deliberately enters zero to show the
 shared-input stop, then restores the saved price.
 
-For the AI sequence, choose **Replay saved manual review** in **System
-review** while showing the saved baseline. This loads the recorded model
+For the AI sequence, go to **AI diligence** and choose **Replay saved
+manual review** while showing the saved baseline. This loads the recorded model
 response without network credentials. Check the evidence and record your
 own disposition. [Saved AI review](ai-review-baseline.json)
+
+In **Portfolio risk**, keep the default illustrative shocks for the
+recording example. The benchmark loses 7.00%, the candidate loses 7.50%,
+and the 50 bp shortfall exceeds the 25 bp relative limit. The default
+committee brief and the locked price-change record are separate from
+this illustration.
 
 Record the changed-input sequence only after committing your independent
 AI-off prediction and executing the chosen change with AI closed.

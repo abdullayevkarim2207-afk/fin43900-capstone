@@ -21,8 +21,8 @@ BEFORE RECORDING
    https://github.com/abdullayevkarim2207-afk/fin43900-capstone/blob/main/docs/validation-and-ai-use.md
    Saved baseline
    https://github.com/abdullayevkarim2207-afk/fin43900-capstone/blob/main/visible-output.json
-4. When a passage asks you to show the AI result, scroll to System review
-   and click Replay saved manual review on the baseline. Name the actual
+4. When a passage asks for the AI result, open AI diligence and click
+   Replay saved manual review on the baseline. Name the actual
    route and record your own disposition before describing it.
 5. Brackets are cues. Fill them in with what actually happened.
 
@@ -48,7 +48,7 @@ the command line with python decision.py.
 
 ============================================================================
 0:55–2:20  SHOW
-Show starting_industrial_fcff, equity_bridge, and the app's bridge expander.
+Show starting_industrial_fcff, equity_bridge, and the app's Valuation tab.
 
 SAY
 The DCF starts with Ford's full-year adjusted cash flow guidance. It
@@ -87,7 +87,7 @@ the baseline table is visible again.
 
 ============================================================================
 4:30–5:30  SHOW
-Show request_review, validate_review and the review record in the app.
+Show request_review, validate_review and the record in AI diligence.
 
 SAY
 The app sends the case and limitations to Purdue GenAI Studio or lets the
@@ -99,12 +99,13 @@ item moves the system to Revise.
 
 ============================================================================
 5:30–6:00  SHOW
-Show the validation file and close on limits.
+Open Portfolio risk and then Evidence. Show the stress and the run export.
 
 SAY
-This is a historical, isolated repricing scenario. It cannot establish a
-return forecast, a joint portfolio loss, or when a price would converge. The
-validation file shows what was tested and what still requires evidence.
+Portfolio risk applies the same shocks to both portfolios. With Ford down
+thirty percent and VT down twenty percent, the candidate loses fifty basis
+points more than the benchmark. Those are illustrative moves. In Evidence,
+I can download the current run and trace the assumptions to the filings.
 
 AFTER RECORDING
 Upload as Unlisted or Public, enable captions, and correct the financial

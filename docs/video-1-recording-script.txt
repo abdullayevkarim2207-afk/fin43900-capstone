@@ -21,8 +21,8 @@ BEFORE RECORDING
    https://github.com/abdullayevkarim2207-afk/fin43900-capstone/blob/main/docs/changed-input-prediction.md
    Validation and AI use
    https://github.com/abdullayevkarim2207-afk/fin43900-capstone/blob/main/docs/validation-and-ai-use.md
-4. When a passage asks you to show the AI result, scroll to System review
-   and click Replay saved manual review on the baseline. Name the actual
+4. When a passage asks for the AI result, open AI diligence and click
+   Replay saved manual review on the baseline. Name the actual
    route and record your own disposition before describing it.
 5. Brackets are cues. Fill them in with what actually happened.
 
@@ -62,7 +62,7 @@ dollars and 21 cents. The paper decision stayed at zero Ford.
 
 ============================================================================
 2:00–3:20  SHOW
-Show System review in the app. Open the prompt, show the actual model
+Open AI diligence in the app. Open the prompt and show the saved model
 response and the disposition record.
 
 SAY
@@ -92,8 +92,8 @@ Return to face camera for your takeaway.
 
 SAY
 The final paper action follows the documented finance rules. The AI review
-informs what has to be resolved before we use this system for committee
-decisions.
+shaped the joint stress display. I now show both portfolios’ total outcomes
+and the difference against the incremental loss budget.
 
 AFTER RECORDING
 Upload as Unlisted or Public, enable captions, and correct the financial

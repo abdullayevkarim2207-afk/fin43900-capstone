@@ -1,4 +1,4 @@
-"""Streamlit interface for the integrated capstone."""
+"""Streamlit entry point for the Meridian committee review."""
 
 import hashlib
 import json
@@ -6,126 +6,26 @@ import os
 from datetime import datetime, timezone
 from pathlib import Path
 
-import altair as alt
 import streamlit as st
 
 from ai_review import EVIDENCE, build_prompt, request_review, validate_review
+from dashboard import (
+    render_committee,
+    render_evidence,
+    render_header,
+    render_price_context,
+    render_risk,
+    render_summary,
+    render_valuation,
+    update_system_card,
+)
 from decision import analyze
 from project1_fcff import SAVED_MARKET_PRICE
 
 SAVED_REVIEW = Path(__file__).parent / "docs" / "ai-review-baseline.json"
+PRICE_KEY = "comparison_price"
 DEFER = "Defer system-use approval pending an evidence-checked diligence review."
-
-
-def render_header():
-    st.html("""
-    <style>
-        .stMainBlockContainer {max-width: 1160px; padding-top: 3rem; padding-bottom: 2rem}
-        .meridian-header {background: #14263d; color: #fff; padding: 1.2rem 1.6rem;
-                          border-radius: 1rem; border-left: 6px solid #59c5ae;}
-        .meridian-header p {margin: 0; color: #d7e3f0; font-size: .95rem;}
-        .meridian-header h1 {color: #fff; font-size: clamp(1.9rem, 4vw, 2.8rem);
-                             line-height: 1.12; margin: 0; padding: .35rem 0 .5rem;}
-        [data-testid="stMetric"] {padding: .8rem 1rem; background: #fff;
-                                 border: 1px solid #dde5ee; border-radius: .7rem;}
-        [data-testid="stMetricValue"] {font-size: 1.65rem;}
-        [data-testid="stVerticalBlockBorderWrapper"] {background: #fff;}
-        @media (max-width: 640px) {
-            .stMainBlockContainer {padding-top: 2.25rem;}
-            .meridian-header {padding: 1.1rem 1rem;}
-        }
-    </style>
-    <header class="meridian-header">
-        <p>Meridian Foundation Reserve</p>
-        <h1>Ford allocation screen</h1>
-        <p>Investment committee · Paper portfolio · Education only</p>
-    </header>
-    """)
-
-
-def valuation_chart(result):
-    rows = [{"case": row["case"], "value": row["value_per_share"]} for row in result["scenarios"]]
-    bars = alt.Chart(alt.Data(values=rows)).mark_bar(cornerRadiusEnd=5, size=24).encode(
-        x=alt.X("value:Q", title="Modeled equity value (USD per share)",
-                axis=alt.Axis(format="$.0f", tickCount=5)),
-        y=alt.Y("case:N", title=None, sort=["Low", "Base", "High"], axis=alt.Axis(labelPadding=10)),
-        color=alt.Color("case:N", legend=None,
-                        scale=alt.Scale(domain=["Low", "Base", "High"],
-                                        range=["#9a562b", "#167b6c", "#27578a"])),
-        tooltip=[alt.Tooltip("case:N", title="Case"),
-                 alt.Tooltip("value:Q", title="Modeled value", format="$.2f")],
-    )
-    price = alt.Chart(alt.Data(values=[{"quote": result["price"]}])).mark_rule(
-        stroke="#263d55", strokeWidth=2, strokeDash=[5, 4]
-    ).encode(
-        x="quote:Q", tooltip=alt.Tooltip("quote:Q", title="Comparison price", format="$.2f")
-    )
-    chart = (bars + price).properties(height=140).configure_view(stroke=None)
-    st.altair_chart(chart, width="stretch", theme=None)
-    st.caption(f"The dashed line is the comparison price of ${result['price']:,.2f}.")
-
-
-def render_action(result):
-    allocation = result["maximum_paper_weight"]
-    st.subheader("Committee decision")
-    action, system = st.columns(2)
-    with action.container(border=True):
-        st.caption("PORTFOLIO ACTION")
-        st.markdown(f"**{result['screen_action']}**")
-        st.write("Consider up to 5% for three paper review cycles, subject to committee authorization."
-                 if allocation else "Retain the 65% SGOV / 35% VT paper benchmark.")
-    with system.container(border=True):
-        st.caption("SYSTEM USE")
-        system_status = st.empty()
-        system_detail = st.empty()
-
-    measures = st.columns(3)
-    measures[0].metric("Ford paper weight ceiling", f"{allocation:.0%}")
-    measures[1].metric("Base modeled value", f"${result['scenarios'][1]['value_per_share']:,.2f}")
-    measures[2].metric("Base modeled upside", f"{result['scenarios'][1]['ford_price_change']:+.1%}")
-    return system_status, system_detail
-
-
-def render_analysis(result):
-    valuation, rules = st.columns([3, 2], gap="large")
-    with valuation.container(border=True):
-        st.subheader("Valuation scenarios")
-        valuation_chart(result)
-        st.table([{"Case": row["case"], "Value / share": f"${row['value_per_share']:.2f}",
-                   "Ford repricing": f"{row['ford_price_change']:+.2%}",
-                   "Portfolio impact": f"{row['incremental_portfolio_effect'] * 10000:+.1f} bp"}
-                  for row in result["scenarios"]])
-        st.caption("Impact is relative to the paper benchmark, with SGOV and VT held flat.")
-    with rules.container(border=True):
-        st.subheader("Decision gates")
-        policy = result["policy"]
-        low = result["scenarios"][0]
-        observed = {
-            "base_upside": f"{result['scenarios'][1]['ford_price_change']:+.1%}",
-            "low_value_floor": f"USD {low['value_per_share']:.4f} vs {result['price']:.2f}",
-            "incremental_loss_budget": f"{max(0.0, -low['incremental_portfolio_effect']) * 10000:.1f} bp loss",
-            "reserve_floor": f"{result['candidate_weights']['SGOV']:.0%} SGOV",
-        }
-        gates = {
-            "base_upside": f"Base upside ≥ {policy['minimum_base_upside']:.0%}",
-            "low_value_floor": "Low value > comparison price",
-            "incremental_loss_budget": f"Incremental loss ≤ {policy['maximum_incremental_loss'] * 10000:g} bp",
-            "reserve_floor": f"SGOV weight ≥ {policy['minimum_reserve_weight']:.0%}",
-        }
-        for gate, label in gates.items():
-            passed = result["gates"][gate]
-            status = ":green-badge[Pass]" if passed else ":red-badge[Fail]"
-            st.markdown(f"{status} **{label}**  \n{observed[gate]}")
-        st.caption("Candidate funding shifts five percentage points from VT to Ford.")
-
-    with st.expander("Valuation inputs and base equity bridge"):
-        st.write(f"Discounted terminal value is {result['base_terminal_value_share']:.1%} "
-                 "of base industrial enterprise value.")
-        inputs, bridge = st.columns(2)
-        inputs.markdown("**Valuation inputs**")
-        inputs.json(result["valuation_inputs"], expanded=False)
-        bridge.markdown("**Base equity bridge** · USD millions except per-share value")
-        bridge.json(result["base_equity_bridge_usd_millions"])
+REVISE = "Revise before committee use. Resolve the recorded diligence item."
 
 
 def capture_review(screen_key, raw, route, model, captured_at=None):
@@ -134,36 +34,21 @@ def capture_review(screen_key, raw, route, model, captured_at=None):
     )
 
 
-def render_review(result):
-    st.subheader("System review")
-    st.caption("Use a model to prioritize one unresolved diligence question. "
-               "Check its reasoning against the underlying evidence before recording a disposition.")
-    prompt = build_prompt(result)
-    screen_key = hashlib.sha256(prompt.encode()).hexdigest()[:16]
-    with st.expander("Manual review prompt and input"):
-        st.code(prompt, language=None)
-        manual_model = st.text_input("Model shown in the manual review tool", key=f"model_{screen_key}")
-        manual = st.text_area("Paste the exact model output", key=f"manual_{screen_key}")
-        if st.button("Validate pasted review"):
-            st.session_state.pop("ai_review", None)
-            if manual_model.strip():
-                capture_review(screen_key, manual, "Manual", manual_model.strip())
-            else:
-                st.error("Enter the model shown in the manual review tool.")
-
+def review_controls(result, screen_key, prompt):
     api, replay = st.columns(2)
     if api.button("Request Purdue GenAI Studio review"):
         st.session_state.pop("ai_review", None)
         try:
-            raw = request_review(prompt)
+            with st.spinner("Requesting a diligence question from Purdue GenAI Studio…"):
+                raw = request_review(prompt)
             capture_review(screen_key, raw, "Purdue GenAI Studio API", os.environ["GENAI_MODEL"])
         except ValueError as exc:
             st.error(str(exc))
 
-    if result["price"] == SAVED_MARKET_PRICE and replay.button("Replay saved manual review"):
+    if result["input_type"] == "Saved reference" and replay.button("Replay saved manual review"):
         st.session_state.pop("ai_review", None)
         try:
-            saved = json.loads(SAVED_REVIEW.read_text())
+            saved = json.loads(SAVED_REVIEW.read_text(encoding="utf-8"))
             if saved["exact_prompt"] != prompt:
                 raise ValueError("The saved review belongs to a different evidence packet.")
             capture_review(screen_key, saved["raw_output"], "Saved manual review replay",
@@ -171,12 +56,35 @@ def render_review(result):
         except (OSError, KeyError, ValueError) as exc:
             st.error(f"Could not load the saved manual review. {exc}")
 
+    with st.expander("Manual review prompt and input"):
+        st.caption("If the API is unavailable, send this exact prompt through the manual protocol.")
+        st.code(prompt, language=None)
+        with st.form(f"manual_{screen_key}"):
+            manual_model = st.text_input("Model shown in the manual review tool")
+            manual = st.text_area("Paste the exact model output")
+            if st.form_submit_button("Validate pasted review"):
+                st.session_state.pop("ai_review", None)
+                if manual_model.strip() and manual.strip():
+                    capture_review(screen_key, manual, "Manual", manual_model.strip())
+                else:
+                    st.error("Enter the model name and paste its response.")
+
+
+def render_review(result):
+    st.subheader("System review")
+    st.write("Ask the model to prioritize a diligence question, then verify its reasoning and record your disposition.")
+    st.caption("The AI review affects the system-use recommendation. The portfolio action follows the finance gates.")
+    prompt = build_prompt(result)
+    screen_key = hashlib.sha256(prompt.encode()).hexdigest()
+    review_controls(result, screen_key, prompt)
+
     review_key, raw, route, model, captured_at = st.session_state.get("ai_review", (None,) * 5)
     if review_key != screen_key:
-        return DEFER
+        st.info(DEFER)
+        return "Defer"
 
     record = {"review_captured_utc": captured_at, "route": route, "model": model,
-              "exact_prompt": prompt, "raw_output": raw}
+              "evidence_packet_sha256": screen_key, "exact_prompt": prompt, "raw_output": raw}
     st.caption(f"{route} · {model}")
     try:
         review = validate_review(raw)
@@ -186,13 +94,15 @@ def render_review(result):
     else:
         record.update(guard="passed", parsed_review=review)
         with st.container(border=True):
-            st.caption(EVIDENCE[review["evidence_id"]])
+            st.caption(f"Evidence {review['evidence_id']} · {EVIDENCE[review['evidence_id']]}")
             st.text(review["question"])
             st.text(review["reason"])
-    review_id = hashlib.sha256(f"{captured_at}\n{raw}".encode()).hexdigest()
+            st.caption("The response passed the format guard. Check the material claim independently.")
+
+    review_id = hashlib.sha256(f"{screen_key}\n{captured_at}\n{raw}".encode()).hexdigest()
     options = ("Accept", "Modify", "Reject") if record["guard"] == "passed" else ("Reject",)
     disposition = st.selectbox("Analyst disposition", options, index=None, key=f"disposition_{review_id}")
-    recommendation = DEFER
+    state = "Defer"
     if disposition:
         rationale = st.text_area("Independent evidence checked and reason for disposition",
                                  key=f"reason_{review_id}")
@@ -204,23 +114,34 @@ def render_review(result):
             record.update(analyst_disposition=disposition, analyst_rationale=rationale.strip(),
                           analyst_diligence_item=close_item.strip())
             if close_item.strip():
-                recommendation = "Revise before committee use. Resolve the recorded diligence item."
-                st.subheader("Diligence to close")
+                state = "Revise"
+                st.markdown("**Diligence to close**")
                 st.text(close_item.strip())
+
+    recommendation = REVISE if state == "Revise" else DEFER
     record["system_recommendation"] = recommendation
+    st.info(recommendation)
     st.download_button("Download review record", json.dumps(record, indent=2),
-                       "ai-review-record.json", "application/json")
-    return recommendation
+                       "ai-review-record.json", "application/json", on_click="ignore")
+    return state
+
+
+def reset_price():
+    st.session_state[PRICE_KEY] = SAVED_MARKET_PRICE
 
 
 def main():
-    st.set_page_config(page_title="Meridian | Ford allocation screen", layout="wide")
+    st.set_page_config(page_title="Meridian | Ford allocation review", layout="wide")
     render_header()
+    st.session_state.setdefault(PRICE_KEY, SAVED_MARKET_PRICE)
     with st.form("price_screen", border=False):
-        price_control, run_control = st.columns([3, 1], vertical_alignment="bottom")
-        price = price_control.number_input("Ford comparison price (USD per share)",
-                                           value=SAVED_MARKET_PRICE, step=0.01, format="%.2f")
-        run_control.form_submit_button("Run screen", type="primary", width="stretch")
+        price_control, run, reset = st.columns([3, 1.05, 1.05], vertical_alignment="bottom")
+        price = price_control.number_input(
+            "Ford comparison price (USD per share)", value=None, step=0.01,
+            format="%.2f", key=PRICE_KEY
+        )
+        run.form_submit_button("Run screen", type="primary", width="stretch")
+        reset.form_submit_button("Reset saved price", on_click=reset_price, width="stretch")
 
     try:
         result = analyze(price)
@@ -228,15 +149,27 @@ def main():
         st.error(str(exc))
         st.stop()
 
-    st.caption(f"{result['input_type']} · Historical reference date {result['price_reference_date']}")
-    system_status, system_detail = render_action(result)
-    render_analysis(result)
-    with st.container(border=True):
-        recommendation = render_review(result)
-        st.info(recommendation)
-    state, detail = recommendation.split(" ", 1)
-    system_status.markdown(f"**{state}**")
-    system_detail.write(detail[0].upper() + detail[1:])
+    render_price_context(result)
+    system_card = render_summary(result)
+    committee, valuation, risk, diligence, evidence = st.tabs(
+        ["Committee brief", "Valuation", "Portfolio risk", "AI diligence", "Evidence"]
+    )
+    with committee:
+        render_committee(result)
+    with valuation:
+        render_valuation(result)
+    with risk:
+        render_risk(result)
+    with diligence:
+        state = render_review(result)
+    with evidence:
+        snapshot = "baseline" if result["input_type"] == "Saved reference" else "hypothetical"
+        st.download_button(
+            "Download current run", json.dumps(result, indent=2, allow_nan=False) + "\n",
+            f"meridian-{snapshot}.json", "application/json", on_click="ignore"
+        )
+        render_evidence()
+    update_system_card(system_card, state)
 
 
 if __name__ == "__main__":

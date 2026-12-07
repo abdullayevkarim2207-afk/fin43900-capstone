@@ -5,7 +5,8 @@ Ask the committee to retain the paper benchmark and defer system-use
 approval.
 
 BEFORE RECORDING
-1. Open the live app at http://127.0.0.1:8510 and run the saved $12.86 case.
+1. Reload the live app at http://127.0.0.1:8510 for a fresh session.
+   The saved $12.86 case should show 0% Ford and Defer system-use approval.
 2. Put your camera in a corner and keep your face visible. Zoom in until
    the scenario values and basis points are easy to read.
 3. Open these GitHub tabs in order:
@@ -15,8 +16,8 @@ BEFORE RECORDING
    https://github.com/abdullayevkarim2207-afk/fin43900-capstone/blob/main/visible-output.json
    Validation and AI use
    https://github.com/abdullayevkarim2207-afk/fin43900-capstone/blob/main/docs/validation-and-ai-use.md
-4. When a passage asks you to show the AI result, scroll to System review
-   and click Replay saved manual review on the baseline. Name the actual
+4. When a passage asks for the AI result, open AI diligence and click
+   Replay saved manual review on the baseline. Name the actual
    route and record your own disposition before describing it.
 5. Brackets are cues. Fill them in with what actually happened.
 
@@ -54,16 +55,17 @@ is the binding entry rule at this snapshot.
 
 ============================================================================
 2:15–3:05  SHOW
-Show System review and the outstanding diligence question.
+Open Portfolio risk, then AI diligence. Point to both total losses and
+the outstanding diligence question.
 
 SAY
-The screen holds the other sleeves flat. It cannot tell us how much the
-portfolio would lose when Ford and VT fall together or when Ford might reach
-modeled value. The saved benchmark also comes from an estimation window that
-proved unstable in Project 2. For system approval I want a documented joint
-stress, an independently checked price and valuation bridge, an independent
-cold run, and a disposition of the AI-generated diligence item. [Show the
-item you actually reviewed and what evidence would close it.]
+In the illustrative case, Ford falls thirty percent, VT falls twenty, and
+SGOV is flat. The benchmark loses seven percent and the candidate loses
+seven and a half percent. The extra fifty basis points exceed the budget.
+I would require evidence for the shock magnitudes, a total portfolio loss
+tolerance, independent source verification, a cold run, and a response to
+the AI diligence item. [Show the item you actually reviewed and what
+evidence would close it.]
 
 ============================================================================
 3:05–4:45  SHOW

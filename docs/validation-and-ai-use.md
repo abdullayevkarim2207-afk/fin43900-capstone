@@ -11,8 +11,10 @@
 | Paper benchmark | Project 2's 65% SGOV / 35% VT all-month result, Yahoo Finance adjusted-price series through Sept. 1, 2026, retrieved Oct. 22, 2026 | Used retrospectively as fixed comparator weights. The retrieval postdates the Ford price date, so the screen cannot establish a live Sept. 24 decision or an out-of-sample result. This capstone carries only derived weights, no raw vendor series or personal data. |
 | Candidate policy | Proposed capstone controls | 5% Ford funded from VT; 3% SGOV reserve floor inherited from the prior mandate; 15% base upside and low-case price floor retained from Project 1; 25 bp monitoring budget proposed here. The low-case price floor is stricter for initial entry under the isolated shock. |
 
-Later earnings, live prices, joint portfolio shocks, trading costs, and
-income in the isolated repricing analysis are outside this snapshot.
+The isolated repricing analysis holds VT and SGOV flat and excludes
+later earnings, live prices, trading costs and income. The separate joint
+stress applies assumed one-period moves to both portfolios. Its starting
+shocks are hypothetical and have no historical calibration or probability.
 Preserve original inputs and output when refreshing the analysis.
 [Ford FY2025 Form 10-K](https://www.sec.gov/Archives/edgar/data/37996/000003799626000015/f-20251231.htm) ·
 [Ford Q2 2026 Form 10-Q](https://www.sec.gov/Archives/edgar/data/37996/000003799626000156/f-20260630.htm)
@@ -33,13 +35,21 @@ ceiling are unchanged. The inherited interest proxy still needs independent
 reconciliation. [Ford Q2 10-Q, Item 2 cash flow reconciliation](https://www.sec.gov/Archives/edgar/data/37996/000003799626000156/f-20260630.htm)
 
 ### Finance and interface checks
- The base FCFF
-hand calculation is USD 6,500M − USD 1,875M + USD 1,249.4M × 0.79 =
-USD 5,612.026M. With a hypothetical 20% Ford repricing and a 5% portfolio
-weight, the weighted effect is 1% or 100 bp. The shared-price cross-component
-check sends zero, negative, and nonfinite inputs through the screen. It
-must stop before displaying an action or dividing by the price. The bridge
-test rejects subtracting Ford Credit debt while including its equity.
+
+| Check | Expected and observed outcome | Evidence |
+|---|---|---|
+| Starting industrial FCFF | USD 6,500M − USD 1,875M + USD 1,249.4M × 0.79 = USD 5,612.026M. | `test_baseline_and_known_answers` |
+| Corporate-to-portfolio handoff | A synthetic 20% Ford move at a 5% candidate weight changes portfolio return by 100 bp when other sleeves are flat. The saved low case transmits −22.3 bp and fails the valuation floor. | `test_synthetic_portfolio_arithmetic` and [executed baseline](../visible-output.json) |
+| Shared-price failure | A blank, zero, negative or nonfinite quote is rejected before repricing. In the app, zero removes the decision and reset restores the saved baseline. | `test_shared_price_failure` and `test_app_opens_and_invalid_price_halts` |
+| Bridge perimeter | Ford Credit debt cannot be deducted when Ford Credit equity is added separately. | `test_bridge_perimeter_failure` |
+| Synthetic joint selloff | Ford −30%, VT −20%, SGOV flat gives −7.00% benchmark and −7.50% candidate, or −50.0 bp relative. The incremental 25 bp limit fails. Identical Ford and VT losses of 20% produce a 0 bp difference while both portfolios lose 7.00%. | `test_joint_drawdown_and_relative_loss_limit` |
+| Low-case stress input and budget boundary | The risk view can use the observed DCF low-case repricing in place of the hypothetical Ford shock. Exactly 25 bp of incremental loss passes. | `test_risk_view_hands_off_the_low_case` and `test_joint_stress_accepts_limit_and_rejects_invalid_shocks` |
+
+The two portfolios have identical SGOV weights. Their return difference
+under common shocks is therefore `0.05 × (Ford return − VT return)`.
+The example resolves the ambiguity between an absolute loss and a
+relative shortfall. For formal use, the committee must still accept the
+source and scale of the shocks and set its absolute loss tolerance.
 
 ## Locked Changed-Input Record
 
@@ -60,6 +70,7 @@ section records the protocol. [Student prediction file](changed-input-prediction
 |---|---|---|
 | OpenAI Codex, December 5–6, 2026, exact service version unavailable | Reuse, integration, memo and scripts, source check, and tests | Carried forward the valuation and portfolio engines and corrected the inherited distribution assumption against Ford's filing. Reproduced the baseline and preserved the source limitation. |
 | OpenAI Codex, December 6, 2026 ET, manual review | The Purdue route stopped at the missing API key/model check. Codex generated the baseline diligence question from the exact application prompt as a manual fallback. | Builder disposition: **Modify**. The response identified joint equity stress but left its downside budget ambiguous. A hand check of both sets of weights gives incremental return of 0.05 × (Ford return − VT return). The 25 bp cap applies to excess loss relative to the benchmark. Ask for both portfolios' total losses and have the committee set a separate absolute loss tolerance. Student disposition and Purdue endpoint verification remain open. |
+| OpenAI Codex, December 7, 2026 ET, exact service version unavailable | Dashboard layout, stress calculator and tests, and evidence navigation. | Kept the archived price, prompt, and baseline JSON. Checked both weight vectors by hand and in tests. The new illustration supports the diligence discussion and leaves the historical entry action and the committee's approval conditions intact. |
 
 The evidence record preserves the exact prompt, raw model output, schema
 result, challenge, corrected question and effect on approval. The technical
@@ -82,3 +93,13 @@ on a completed analyst disposition. A clean clone of the uploaded build
 reproduced the saved baseline byte for byte, replayed the manual review
 guard, and passed the same nine tests. The local Streamlit health endpoint
 also responded successfully. An independent human cold run remains open.
+
+### Dashboard verification on December 7, 2026
+
+The 14-test suite covers the risk controls, price reset, saved prompt replay,
+AI disposition gate, and Purdue request formatting with a mocked transport.
+There were no Purdue credentials available for a live request. The financial
+CLI continues to reproduce the checked-in baseline byte for byte. A Chrome
+walkthrough displayed the two committee decisions, reproduced the −50.0 bp
+joint stress, passed the −4.46% DCF low-case move to the risk view, replayed
+the saved AI response, and exposed the evidence links and run download.

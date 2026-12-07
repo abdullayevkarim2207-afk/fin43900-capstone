@@ -1,12 +1,15 @@
 import json
+import os
 import unittest
 from dataclasses import replace
+from io import StringIO
 from pathlib import Path
+from unittest.mock import patch
 
 from streamlit.testing.v1 import AppTest
 
-from ai_review import validate_review
-from decision import analyze, screen
+from ai_review import URL, request_review, validate_review
+from decision import ILLUSTRATIVE_SHOCKS, analyze, compare_portfolios, screen
 from project1_fcff import SCENARIOS, equity_bridge, starting_industrial_fcff
 
 
@@ -29,7 +32,7 @@ class FinancialTests(unittest.TestCase):
         self.assertFalse(at_floor["gates"]["low_value_floor"])
 
     def test_shared_price_failure(self):
-        for price in (0, -1, float("nan"), float("inf")):
+        for price in (None, 0, -1, float("nan"), float("inf")):
             with self.subTest(price=price), self.assertRaisesRegex(ValueError, "shared Ford price"):
                 analyze(price)
 
@@ -41,6 +44,24 @@ class FinancialTests(unittest.TestCase):
         inherited_base = replace(SCENARIOS[1], ford_credit_distribution=1700)
         with self.assertRaisesRegex(ValueError, "below reported first-half distributions"):
             starting_industrial_fcff(inherited_base)
+
+    def test_joint_drawdown_and_relative_loss_limit(self):
+        impact = compare_portfolios(ford_return=ILLUSTRATIVE_SHOCKS["F"],
+                                    vt_return=ILLUSTRATIVE_SHOCKS["VT"])
+        self.assertAlmostEqual(impact["benchmark_return"], -0.07)
+        self.assertAlmostEqual(impact["candidate_return"], -0.075)
+        self.assertAlmostEqual(impact["incremental_return"], -0.005)
+        self.assertFalse(impact["within_loss_budget"])
+        equal_moves = compare_portfolios(-0.20, -0.20)
+        self.assertAlmostEqual(equal_moves["candidate_return"], -0.07)
+        self.assertAlmostEqual(equal_moves["incremental_return"], 0.0)
+        self.assertTrue(equal_moves["within_loss_budget"])
+
+    def test_joint_stress_accepts_limit_and_rejects_invalid_shocks(self):
+        self.assertTrue(compare_portfolios(-0.25, -0.20)["within_loss_budget"])
+        for shock in (-1.001, float("nan"), float("inf")):
+            with self.subTest(shock=shock), self.assertRaisesRegex(ValueError, "sleeve returns"):
+                compare_portfolios(shock, -0.20)
 
 
 class ReviewTests(unittest.TestCase):
@@ -63,6 +84,10 @@ class ReviewTests(unittest.TestCase):
         app.button[0].click().run()
         self.assertIn("finite and positive", app.error[0].value)
         self.assertFalse(app.metric)
+        next(button for button in app.button if button.label == "Reset saved price").click().run()
+        self.assertFalse(app.error)
+        self.assertEqual(app.number_input[0].value, 12.86)
+        self.assertEqual(app.metric[0].value, "0%")
 
     def test_review_disposition_requires_evidence_and_a_diligence_item(self):
         app = AppTest.from_file(str(Path("app.py").resolve()), default_timeout=20).run()
@@ -72,7 +97,7 @@ class ReviewTests(unittest.TestCase):
             "question": "How do both portfolios behave in a joint equity stress?",
             "reason": "Request dated shock assumptions and compare the weighted losses.",
         }))
-        app.button[1].click().run()
+        next(button for button in app.button if button.label == "Validate pasted review").click().run()
         app.selectbox[0].select("Modify").run()
         self.assertIn("Defer", app.info[0].value)
         app.text_area[1].set_value("Checked the fixed VT funding weight in the saved output.")
@@ -88,3 +113,25 @@ class ReviewTests(unittest.TestCase):
         self.assertTrue(any("Saved manual review replay" in caption.value for caption in app.caption))
         self.assertEqual(list(app.selectbox[0].options), ["Accept", "Modify", "Reject"])
         self.assertIn("Defer", app.info[0].value)
+
+    def test_purdue_request_contract_without_live_credentials(self):
+        response = {"choices": [{"message": {"content": "fixture response"}}]}
+        with patch.dict(os.environ, {"GENAI_API_KEY": "fixture-key", "GENAI_MODEL": "fixture-model"}):
+            with patch("ai_review.urlopen", return_value=StringIO(json.dumps(response))) as transport:
+                self.assertEqual(request_review("exact prompt"), "fixture response")
+        request = transport.call_args.args[0]
+        self.assertEqual(request.full_url, URL)
+        self.assertEqual(request.get_header("Authorization"), "Bearer fixture-key")
+        self.assertEqual(json.loads(request.data)["messages"][0]["content"], "exact prompt")
+
+    def test_risk_view_hands_off_the_low_case(self):
+        app = AppTest.from_file(str(Path("app.py").resolve()), default_timeout=20).run()
+        self.assertEqual([tab.label for tab in app.tabs],
+                         ["Committee brief", "Valuation", "Portfolio risk", "AI diligence", "Evidence"])
+        metrics = {item.label: item.value for item in app.metric}
+        self.assertEqual(metrics["Candidate minus benchmark"], "-50.0 bp")
+        app.toggle(key="stress_use_dcf").set_value(True).run()
+        self.assertFalse(app.exception)
+        metrics = {item.label: item.value for item in app.metric}
+        self.assertEqual(metrics["Ford low-case repricing"], "-4.46%")
+        self.assertEqual(metrics["Ford paper weight ceiling"], "0%")

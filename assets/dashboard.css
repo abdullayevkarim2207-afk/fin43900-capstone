@@ -1,0 +1,249 @@
+.stMainBlockContainer {
+    max-width: 1320px;
+    padding: 2.45rem clamp(1rem, 3vw, 2.75rem) 3rem;
+}
+
+.meridian-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 1.45rem 1.7rem;
+    border: 1px solid #173b46;
+    border-radius: 1rem;
+    background: linear-gradient(108deg, #14263b 0%, #163544 62%, #164c4a 100%);
+    color: #f7fbfa;
+}
+
+.meridian-header h1 {
+    margin: .32rem 0 .4rem;
+    padding: 0;
+    color: #fff;
+    font-size: clamp(1.95rem, 4vw, 2.85rem);
+    line-height: 1.12;
+    letter-spacing: -.035em;
+}
+
+.meridian-header p, .meridian-card p, .meridian-gate p {
+    margin: 0;
+}
+
+.meridian-brand {
+    color: #c5dce0;
+    font-size: .74rem;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+}
+
+.meridian-purpose {
+    color: #e4efef;
+    font-size: .94rem;
+}
+
+.meridian-snapshot {
+    flex: 0 0 auto;
+    padding: .66rem .84rem;
+    border: 1px solid #6a9696;
+    border-radius: .65rem;
+    background: #183d47;
+    color: #f4faf9;
+    font-size: .84rem;
+}
+
+.meridian-snapshot strong {
+    display: block;
+    margin-bottom: .15rem;
+    color: #f8fbfb;
+}
+
+.meridian-card, .meridian-gate {
+    border: 1px solid #d7e1e3;
+    border-radius: .75rem;
+    background: #fff;
+}
+
+.meridian-card {
+    min-height: 8.1rem;
+    padding: .9rem 1rem;
+    border-top: 3px solid #226a65;
+}
+
+.meridian-card--defer {
+    border-top-color: #a36328;
+}
+
+.meridian-card .meridian-eyebrow {
+    margin-bottom: .3rem;
+    color: #425b68;
+    font-size: .73rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+.meridian-card h2 {
+    margin: 0 0 .32rem;
+    padding: 0;
+    font-size: clamp(1.14rem, 2.4vw, 1.42rem);
+    line-height: 1.24;
+    letter-spacing: -.015em;
+}
+
+.meridian-card p:last-child {
+    color: #405766;
+    font-size: .88rem;
+    line-height: 1.45;
+}
+
+[data-testid="stMetric"] {
+    padding: .68rem .82rem;
+    border: 1px solid #d7e1e3;
+    border-radius: .65rem;
+    background: #ffffff;
+}
+
+[data-testid="stMetricLabel"] p {
+    color: #405766;
+    font-size: .83rem;
+}
+
+[data-testid="stMetricValue"] {
+    color: #112b3b;
+    font-size: clamp(1.35rem, 2.7vw, 1.8rem);
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+}
+
+[data-testid="stTabs"] [role="tablist"] {
+    column-gap: clamp(.6rem, 2vw, 1.5rem);
+}
+
+[data-testid="stTabs"] [role="tab"] p {
+    font-size: .92rem;
+    font-weight: 650;
+}
+
+.meridian-gates {
+    display: grid;
+    gap: .54rem;
+}
+
+.meridian-gate {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: .5rem .75rem;
+    align-items: start;
+    padding: .6rem .75rem;
+}
+
+.meridian-gate--fail {
+    background: #fff8f3;
+    border-color: #e8cbb8;
+}
+
+.meridian-gate strong {
+    display: block;
+    margin-bottom: .16rem;
+    color: #142838;
+    font-size: .88rem;
+}
+
+.meridian-gate p {
+    color: #425b68;
+    font-size: .8rem;
+    line-height: 1.4;
+}
+
+.meridian-pill {
+    border-radius: 1rem;
+    padding: .14rem .45rem;
+    background: #e8f4ee;
+    color: #235942;
+    font-size: .72rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.meridian-gate--fail .meridian-pill {
+    background: #f7e4d6;
+    color: #793f20;
+}
+
+.meridian-table-wrap {
+    overflow-x: auto;
+}
+
+.meridian-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: .84rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.meridian-table th, .meridian-table td {
+    padding: .52rem .58rem;
+    border-bottom: 1px solid #dae4e5;
+    text-align: right;
+}
+
+.meridian-table th:first-child {
+    text-align: left;
+}
+
+.meridian-table thead {
+    background: #e9f0f1;
+    color: #314c58;
+}
+
+.meridian-table tbody .selected {
+    background: #e9f5f1;
+}
+
+.meridian-table .negative {
+    color: #953c24;
+}
+
+.meridian-weights {
+    display: grid;
+    gap: .65rem;
+    margin: 0 0 .65rem;
+}
+
+.meridian-weight-title {
+    margin-bottom: .25rem;
+    font-size: .84rem;
+    font-weight: 650;
+}
+
+.meridian-weight-track {
+    display: flex;
+    height: .65rem;
+    overflow: hidden;
+    border-radius: 999px;
+    background: #e6eeef;
+}
+
+.meridian-weight-track span {
+    border-right: 1px solid #fff;
+}
+
+@media (max-width: 650px) {
+    .stMainBlockContainer {
+        padding-top: 2rem;
+    }
+
+    .meridian-header {
+        flex-wrap: wrap;
+        gap: .75rem;
+        padding: .95rem 1rem;
+    }
+
+    .meridian-snapshot {
+        padding: .45rem .62rem;
+    }
+
+    .meridian-card {
+        min-height: 0;
+    }
+}
