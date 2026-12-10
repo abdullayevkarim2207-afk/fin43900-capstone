@@ -1,100 +1,139 @@
-FIN43900 CAPSTONE — VIDEO 1 · HOW I BUILT IT WITH AI · TARGET 4:20, MAXIMUM 6:00
-
-QUESTION ANSWERED
-Explain what you carried over, what AI contributed, and how you challenged
-its output.
+FIN43900 CAPSTONE | VIDEO 1 | HOW I BUILT IT WITH AI
+Aim for 4:15 to 5:15. Capstone maximum 6:00.
 
 BEFORE RECORDING
-1. Open the live app at http://127.0.0.1:8510 and run the saved $12.86 case.
-2. Put your camera in a corner and keep your face visible. Zoom in until
-   the scenario values and basis points are easy to read.
-3. Open these GitHub tabs in order:
-   README
-   https://github.com/abdullayevkarim2207-afk/fin43900-capstone/blob/main/README.md
-   Ford valuation
-   https://github.com/abdullayevkarim2207-afk/fin43900-capstone/blob/main/project1_fcff.py
-   Reused portfolio arithmetic
-   https://github.com/abdullayevkarim2207-afk/fin43900-capstone/blob/main/portfolio.py
-   AI review record
-   https://github.com/abdullayevkarim2207-afk/fin43900-capstone/blob/main/docs/ai-review-baseline.json
-   Locked prediction
-   https://github.com/abdullayevkarim2207-afk/fin43900-capstone/blob/main/docs/changed-input-prediction.md
-   Validation and AI use
-   https://github.com/abdullayevkarim2207-afk/fin43900-capstone/blob/main/docs/validation-and-ai-use.md
-4. When a passage asks for the AI result, open AI diligence and click
-   Replay saved manual review on the baseline. Name the actual
-   route and record your own disposition before describing it.
-5. Brackets are cues. Fill them in with what actually happened.
+- Keep your face visible in a corner. Enlarge the numbers and text.
+- In the app, click Reset saved price. Start on Committee brief at $12.86.
+- Use the decision memo in Step 2 to show your current position. The
+  documented before-and-after evidence is the change to the inherited
+  Project 1 valuation assumptions, shown in Step 3.
+- Before recording, replay the saved AI answer and check the two
+  portfolio returns yourself. Step 4 shows exactly where to click and
+  what to compare. Choose your own disposition and explain why in your
+  own words. Use the matching closing line in that step.
 
-============================================================================
-0:00–0:25  SHOW
-Face camera and the README. Point to both disclosure statements.
+OPEN THESE TABS
+1. Live dashboard, Committee brief
+   http://127.0.0.1:8510/
+2. Decision memo, first paragraph
+   https://github.com/abdullayevkarim2207-afk/fin43900-capstone/blob/main/docs/decision-memo.md
+3. Ford Q2 2026 Form 10-Q, page 61
+   https://www.sec.gov/Archives/edgar/data/37996/000003799626000156/f-20260630.htm#:~:text=Ford%20Credit%20distributions
+4. Validation and AI use, Project 1 source correction
+   https://github.com/abdullayevkarim2207-afk/fin43900-capstone/blob/main/docs/validation-and-ai-use.md#project-1-source-correction
+5. Saved AI reply, raw output and builder's evidence check
+   https://github.com/abdullayevkarim2207-afk/fin43900-capstone/blob/main/docs/ai-review-baseline.json#L6-L14
 
-SAY
-I used OpenAI Codex to help integrate my earlier projects, review the
-implementation, and build tests. The app uses generative AI to prioritize a
-diligence question. The analysis and decision are mine. This is for
-education, not investment advice.
-
-============================================================================
-0:25–1:10  SHOW
-Show project1_fcff.py, portfolio.py, and decision.py in the file tree.
+1 | 0:00 | OPEN ON THE TWO DECISIONS
+DO / SHOW
+Start on Committee brief. Point to Portfolio action, System use, and the
+0% Ford paper weight ceiling.
 
 SAY
-I started with my Ford industrial cash flow model from Project 1 and the
-Meridian reserve portfolio from Project 2. I reused the Ford Credit equity
-bridge and the portfolio's weighted-return and reserve functions. In the
-capstone, the three modeled Ford values flow into the portfolio calculation.
-Changing the comparison price changes the modeled return of the proposed
-Ford allocation.
+My audience is the Meridian Foundation Reserve committee. I recommend
+keeping the 65 percent SGOV and 35 percent VT paper benchmark for the next
+three monthly reviews, with zero Ford and zero client capital. I also
+recommend deferring approval of the system for committee use. I used
+OpenAI Codex to help connect and test my earlier projects and prepare the
+materials. The app uses AI to suggest a due diligence question. I own the
+analysis and recommendation. This is a paper exercise for education.
 
-============================================================================
-1:10–2:00  SHOW
-Show the Ford Q2 10-Q reconciliation and FORD_CREDIT_H1_DISTRIBUTIONS.
-
-SAY
-I checked the inherited inputs against the filing. Ford's first-half
-distributions from Ford Credit were 1.875 billion dollars. That already
-exceeded my original base and high full-year assumptions. I used the
-reported amount in those two cases with zero assumed additional second-half
-distributions. That brought base value from 18 dollars and 80 cents to 18
-dollars and 21 cents. The paper decision stayed at zero Ford.
-
-============================================================================
-2:00–3:20  SHOW
-Open AI diligence in the app. Open the prompt and show the saved model
-response and the disposition record.
+2 | 0:40 | EXPLAIN HOW THE RESEARCH EVOLVED
+DO / SHOW
+Open the decision memo and point to the opening recommendation. The
+memo is your current position. Next you will show how the filing changed
+the model you carried over from Project 1.
 
 SAY
-The app gives the model a defined evidence packet and asks which unresolved
-issue deserves committee attention first. The app checks the three fields
-and evidence ID. I then check the reasoning and record Accept, Modify, or
-Reject. Here is the original response. [Name the actual model and route.
-Summarize its answer, identify the specific weakness you checked, and show
-what you kept or corrected.] The review record retains the exact prompt,
-response and disposition. A closed diligence record still needs committee
-review before the system can be approved.
+The memo records my current recommendation and the checks I still need
+before approval. Project 1 gave me Ford's low, base, and high values per
+share. Project 2 gave me the reserve benchmark and the way I calculate
+portfolio returns.
+I brought them together to ask whether moving five percentage points
+from VT into Ford is worth considering. The Ford values now feed into the
+portfolio screen. The benchmark weights come from a data pull made after
+the saved quote date, so I treat this as a retrospective paper exercise.
+I checked the inherited inputs against a filing and found an assumption
+that needed updating.
 
-============================================================================
-3:20–4:05  SHOW
-Show the pre-run GitHub commit, then the separate result. If one is pending,
-say so.
-
-SAY
-For my changed-input test, I wrote my prediction with AI closed. Here is the
-GitHub commit that preserved it before I ran the case. [Show old and new
-values, your predicted outcome, then actual decision and any mismatch. Use
-this wording only after completing the record.]
-
-============================================================================
-4:05–4:20  SHOW
-Return to face camera for your takeaway.
+3 | 1:25 | SHOW THE FILING AND WHAT CHANGED
+DO / SHOW
+In the SEC tab, press Cmd+F and search "Ford Credit distributions".
+Press Esc. On page 61, keep the cash flow reconciliation heading with
+($M), the row name, and the First Half 2026 column on screen. Point to
+1,875 in the rightmost column. Switch to Project 1 source correction in
+the validation notes, then click Valuation in the app. Point to Credit
+distributions under Forecast inputs and the base value per share.
 
 SAY
-The final paper action follows the documented finance rules. The AI review
-shaped the joint stress display. I now show both portfolios’ total outcomes
-and the difference against the incremental loss budget.
+In Ford's second-quarter 2026 filing, this column shows 1,875 million
+dollars in Ford Credit distributions in the first half. The earlier
+full-year assumptions were 1,700 million in the base case and 1,500
+million in the high case. The filing showed that both amounts were
+already too low. I updated both cases to the reported first-half amount
+and assumed zero additional second-half distributions. In the model I
+subtract those distributions to estimate cash flow from the industrial
+business. Base value came down from 18 dollars and 80 cents to 18 dollars
+and 21 cents. The low case stayed at about 12 dollars and 29 cents, below
+the saved September 24 price of 12 dollars and 86 cents. The low-value
+entry rule kept the Ford paper weight at zero.
+
+4 | 2:30 | SHOW THE AI ANSWER AND YOUR CHECK
+DO / SHOW
+In the app, click AI diligence > Replay saved manual review. Expand
+Manual review prompt and input to show what the model received. Collapse
+it and point to Evidence PORTFOLIO and the saved question. The JSON tab
+also shows the exact response in raw_output.
+
+Click Portfolio risk. Leave Use the valuation low case for Ford off.
+Enter -30 for Ford, -20 for VT, and 0 for SGOV. Click Apply stress. Point
+to both total returns and the Candidate minus benchmark figure. Expand
+Stress arithmetic and download if you want to show the formula.
+
+Return to AI diligence. Under Analyst disposition, select your choice.
+Fill in Independent evidence checked and reason for disposition. For
+Accept or Modify, fill in Confirmed or corrected diligence question and
+evidence needed. Show the system-use message and click Download review
+record to preserve your reasoning.
+
+SAY WHILE SHOWING THE ANSWER AND STRESS
+This is a saved OpenAI Codex response. This run used the manual route
+because the Purdue route lacked credentials. The model suggested
+checking what happens when Ford and global stocks fall together. The app
+checks the format and the evidence ID. The phrase "downside budget"
+needed clarification, so I compared both portfolios under the same
+illustrative shocks. With Ford down 30 percent, VT down 20 percent, and
+SGOV flat, the benchmark loses 7 percent from its VT position. The
+proposal loses 6 percent from VT and 1.5 percent from Ford, or 7.5 percent
+in total. The extra loss is 50 basis points. That exceeds our
+25-basis-point budget for extra loss relative to the benchmark. The
+committee still needs a limit for the total portfolio loss.
+
+SAY AFTER RECORDING YOUR OWN DISPOSITION
+Name your actual choice and explain why. If you independently checked the
+math and chose Modify, you can say this in your own words.
+"I chose Modify. I kept the joint-stress question and made it more
+specific. I want to see both portfolios' total losses, the extra loss
+against our 25-basis-point budget, and evidence for the shock sizes. The
+app now asks for revision before committee use. The finance rules still
+set the Ford paper weight."
+
+5 | ABOUT 4:25 | CLOSE WITH WHAT WOULD CHANGE THE DECISION
+DO / SHOW
+Return to Committee brief. Point to the two decisions. Expand Committee
+conditions and reversal triggers if time allows.
+
+SAY
+My ask is to keep the benchmark for three monthly paper reviews and defer
+system approval. I would reconsider a trial of up to five percent Ford
+when the low value clears the refreshed price, the other entry rules pass,
+and the committee accepts the joint-stress evidence. Before approving
+the system, I also want an independent README run and a source check on
+the historical price. The filing changed the valuation, and the AI check
+changed the risk evidence I ask for. The current Ford decision stays at
+zero.
 
 AFTER RECORDING
-Upload as Unlisted or Public, enable captions, and correct the financial
-terms and numbers. Send the YouTube link and corrected spoken transcript.
+Upload as Unlisted or Public, correct the YouTube captions, and save the
+actual spoken transcript as docs/transcript-video-1.txt. Add the duration,
+link, and timestamps for the research change and AI check to the manifest.
