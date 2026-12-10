@@ -7,10 +7,8 @@ BEFORE RECORDING
 - Use the decision memo in Step 2 to show your current position. The
   documented before-and-after evidence is the change to the inherited
   Project 1 valuation assumptions, shown in Step 3.
-- Before recording, replay the saved AI answer and check the two
-  portfolio returns yourself. Step 4 shows exactly where to click and
-  what to compare. Choose your own disposition and explain why in your
-  own words. Use the matching closing line in that step.
+- Have your completed Modify review ready. Step 4 gives you the screen
+  actions and your spoken answer.
 
 OPEN THESE TABS
 1. Live dashboard, Committee brief
@@ -78,45 +76,49 @@ and 21 cents. The low case stayed at about 12 dollars and 29 cents, below
 the saved September 24 price of 12 dollars and 86 cents. The low-value
 entry rule kept the Ford paper weight at zero.
 
-4 | 2:30 | SHOW THE AI ANSWER AND YOUR CHECK
+4 | 2:30 | SHOW THE AI ANSWER AND WHY YOU CHOSE MODIFY
 DO / SHOW
-In the app, click AI diligence > Replay saved manual review. Expand
-Manual review prompt and input to show what the model received. Collapse
-it and point to Evidence PORTFOLIO and the saved question. The JSON tab
-also shows the exact response in raw_output.
+Open AI diligence. Use your completed review if it is visible. Otherwise,
+click Replay saved manual review. Expand Manual review prompt and input,
+then collapse it and point to Evidence PORTFOLIO and the saved question.
+The JSON tab also shows the exact response in raw_output.
 
+SAY
+This is a saved OpenAI Codex response. This run used the manual route
+because the Purdue route lacked credentials. The AI wanted to know what
+would happen if Ford and VT fell at the same time. I checked the math
+myself, and the results matched the dashboard.
+
+DO / SHOW
 Click Portfolio risk. Leave Use the valuation low case for Ford off.
 Enter -30 for Ford, -20 for VT, and 0 for SGOV. Click Apply stress. Point
-to both total returns and the Candidate minus benchmark figure. Expand
-Stress arithmetic and download if you want to show the formula.
+to the two total returns and the Candidate minus benchmark figure.
+The benchmark loses 7% from VT. The candidate loses 6% from VT and
+1.5% from Ford. The extra 50 basis points exceeds the limit by 25.
 
-Return to AI diligence. Under Analyst disposition, select your choice.
-Fill in Independent evidence checked and reason for disposition. For
-Accept or Modify, fill in Confirmed or corrected diligence question and
-evidence needed. Show the system-use message and click Download review
-record to preserve your reasoning.
+SAY
+This stress test assumes Ford falls 30 percent, VT falls 20 percent, and
+SGOV stays flat. The limit for extra loss is 25 basis points.
+I chose Modify because I think the AI raised a good point, but the
+question needed to be more specific. The benchmark lost 7%, while the
+Ford portfolio lost 7.5%. The additional loss of 50 basis points is
+twice our risk limit. That's why I modified the question to help the
+committee better evaluate the risk before making a decision.
 
-SAY WHILE SHOWING THE ANSWER AND STRESS
-This is a saved OpenAI Codex response. This run used the manual route
-because the Purdue route lacked credentials. The model suggested
-checking what happens when Ford and global stocks fall together. The app
-checks the format and the evidence ID. The phrase "downside budget"
-needed clarification, so I compared both portfolios under the same
-illustrative shocks. With Ford down 30 percent, VT down 20 percent, and
-SGOV flat, the benchmark loses 7 percent from its VT position. The
-proposal loses 6 percent from VT and 1.5 percent from Ford, or 7.5 percent
-in total. The extra loss is 50 basis points. That exceeds our
-25-basis-point budget for extra loss relative to the benchmark. The
-committee still needs a limit for the total portfolio loss.
+DO / SHOW
+Return to AI diligence. Point to Modify under Analyst disposition and
+show the reason and revised question you entered. If the session is fresh,
+enter your completed answers in the two fields and click outside the
+last field. Point to Revise before committee use and the 0% Ford paper
+weight. Click Download review record if you still need the export.
 
-SAY AFTER RECORDING YOUR OWN DISPOSITION
-Name your actual choice and explain why. If you independently checked the
-math and chose Modify, you can say this in your own words.
-"I chose Modify. I kept the joint-stress question and made it more
-specific. I want to see both portfolios' total losses, the extra loss
-against our 25-basis-point budget, and evidence for the shock sizes. The
-app now asks for revision before committee use. The finance rules still
-set the Ford paper weight."
+SAY
+I kept the AI's original question and asked for both portfolios' total
+losses, the extra loss compared with the benchmark, and the reason for
+using these moves in the stress test. The committee should set
+a separate limit for total portfolio losses. The dashboard now shows
+Revise before committee use, and the paper allocation stays at zero
+percent Ford.
 
 5 | ABOUT 4:25 | CLOSE WITH WHAT WOULD CHANGE THE DECISION
 DO / SHOW
