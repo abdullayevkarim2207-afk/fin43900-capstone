@@ -1,94 +1,113 @@
-FIN43900 CAPSTONE — VIDEO 3 · COMMITTEE PRESENTATION · TARGET 5:15, MAXIMUM 8:00
+FIN43900 CAPSTONE | VIDEO 3 | COMMITTEE PRESENTATION
+Aim for 4:00 to 5:00. Capstone maximum 8:00.
 
-QUESTION ANSWERED
-Ask the committee to retain the paper benchmark and defer system-use
-approval.
+BEFORE YOU RECORD
+- Start in the fresh Chrome window for Video 3. On the live dashboard,
+  click Reset saved price if needed. Click Committee brief and check for
+  $12.86, 0% Ford, and Defer system-use approval.
+- Keep your face visible in a corner clear of the numbers. Read the SAY
+  blocks. Each OPEN TAB line tells you what to share before you speak.
+- Rehearse the default joint stress once. In Portfolio risk, set Ford
+  to -30, VT to -20, and SGOV to 0, with Use the valuation low case for
+  Ford off. Confirm -7.00%, -7.50%, and -50.0 bp, then return to the
+  top of Committee brief.
 
-BEFORE RECORDING
-1. Reload the live app at http://127.0.0.1:8510 for a fresh session.
-   The saved $12.86 case should show 0% Ford and Defer system-use approval.
-2. Put your camera in a corner and keep your face visible. Zoom in until
-   the scenario values and basis points are easy to read.
-3. Open these GitHub tabs in order:
-   Decision memo
-   https://github.com/abdullayevkarim2207-afk/fin43900-capstone/blob/main/docs/decision-memo.md
-   Saved baseline
+CHROME TABS IN ORDER
+1. Live Ford dashboard, Committee brief
+   http://127.0.0.1:8510/
+2. docs/decision-memo.md, Committee ask near the bottom
+   https://github.com/abdullayevkarim2207-afk/fin43900-capstone/blob/main/docs/decision-memo.md#:~:text=Committee%20ask.
+3. visible-output.json, saved baseline for backup
    https://github.com/abdullayevkarim2207-afk/fin43900-capstone/blob/main/visible-output.json
-   Validation and AI use
-   https://github.com/abdullayevkarim2207-afk/fin43900-capstone/blob/main/docs/validation-and-ai-use.md
-4. When a passage asks for the AI result, open AI diligence and click
-   Replay saved manual review on the baseline. Name the actual
-   route and record your own disposition before describing it.
-5. Brackets are cues. Fill them in with what actually happened.
+4. docs/validation-and-ai-use.md, source and risk checks for backup
+   https://github.com/abdullayevkarim2207-afk/fin43900-capstone/blob/main/docs/validation-and-ai-use.md#material-inputs-and-lineage
+5. This script, for reading beside the recording
+   https://github.com/abdullayevkarim2207-afk/fin43900-capstone/blob/main/docs/video-3-recording-script.txt
 
-============================================================================
-0:00–0:20  SHOW
-Open on the live app with your face visible and click Run screen.
+If GitHub does not open, use Finder > Shift+Cmd+G and paste
+~/fin43900/Capstone. Open visible-output.json in that folder. The memo,
+validation notes, and script are in its docs folder.
 
-SAY
-I used OpenAI Codex to help build and test this integration. The app also
-uses generative AI for committee diligence. The analysis and decision are
-mine. This is for education, not investment advice.
-
-============================================================================
-0:20–1:00  SHOW
-Point at the Ford ceiling and benchmark. State both decisions.
+1 | 0:00 | LEAD WITH BOTH RECOMMENDATIONS
+OPEN TAB 1 | Live dashboard > Committee brief
+Start on the app with Portfolio action and System use visible. Point to
+Defer the Ford tilt, 0% Ford, and Defer system-use approval as you speak.
 
 SAY
-My recommendation is to defer the Ford tilt and keep the 65 percent SGOV, 35
-percent VT paper benchmark for three monthly review cycles, with zero client
-capital. My second recommendation is to defer approval of the system for
-decision use until the diligence and source checks are complete.
+Committee members, I recommend keeping the paper reserve benchmark at
+65 percent SGOV and 35 percent VT for the next three monthly reviews.
+Keep Ford at zero percent and put no client money at risk. I also recommend
+deferring approval of the system for committee decision use. I used OpenAI
+Codex to help build and test it, and the app uses AI for a diligence
+question. I own the recommendation. This is for education.
 
-============================================================================
-1:00–2:15  SHOW
-Point to low, base and high scenario rows and the failed low-case gate.
-
-SAY
-Against the 12-dollar-and-86-cent historical reference, the Ford cases are
-12 dollars and 29 cents, 18 dollars and 21 cents, and 26 dollars and 27
-cents. At a proposed five-percent Ford weight, the isolated benchmark-
-relative effects are about minus 22, plus 208, and plus 521 basis points.
-The base clears the 15 percent upside hurdle. The low case stays within the
-25-basis-point isolated loss budget, but its value is below the quote. That
-is the binding entry rule at this snapshot.
-
-============================================================================
-2:15–3:05  SHOW
-Open Portfolio risk, then AI diligence. Point to both total losses and
-the outstanding diligence question.
+2 | 0:40 | DEFEND THE FORD DECISION WITH THREE CASES
+OPEN TAB 1 | Live dashboard > Committee brief > Valuation scenarios
+Point to the saved $12.86 price and September 24, 2026 date above the
+cards. Scroll to the Low, Base, and High rows. Then point to Low value >
+comparison price and its Fail label under Entry gates.
 
 SAY
-In the illustrative case, Ford falls thirty percent, VT falls twenty, and
-SGOV is flat. The benchmark loses seven percent and the candidate loses
-seven and a half percent. The extra fifty basis points exceed the budget.
-I would require evidence for the shock magnitudes, a total portfolio loss
-tolerance, independent source verification, a cold run, and a response to
-the AI diligence item. [Show the item you actually reviewed and what
-evidence would close it.]
+Our saved comparison price is 12 dollars and 86 cents, dated September 24,
+2026. The modeled values range from 12 dollars and 29 cents in the low
+case to 26 dollars and 27 cents in the high case. The base is 18 dollars
+and 21 cents, which gives about 42 percent modeled upside. The proposed
+tilt moves five percentage points from VT into Ford and keeps the SGOV
+reserve at 65 percent. If VT and SGOV are flat, the tilt trails by about
+22 basis points in the low case. It leads by about 208 in the base case
+and 521 in the high case.
+The low case stays within the 25-basis-point extra-loss budget. The low
+value still falls below the comparison price. That rule keeps the paper
+Ford ceiling at zero.
 
-============================================================================
-3:05–4:45  SHOW
-Show the memo and point at the monitoring and reversal conditions.
+3 | 1:45 | SHOW WHY THE SYSTEM STILL NEEDS REVIEW
+OPEN TAB 1 | Live dashboard > Portfolio risk > Joint stress
+Confirm the Ford, VT, and SGOV moves, then click Apply stress. Point to
+Benchmark total return, Candidate total return, and Candidate minus
+benchmark. Point to the warning about the 25 bp budget.
 
-SAY
-I would reopen a trial of up to five percent only after a refreshed quote is
-below the low valuation, the base still implies at least 15 percent upside,
-incremental downside is within 25 basis points, the reserve remains at least
-three percent, and the joint stress and diligence response are accepted. If
-any condition fails during the trial, the next paper review brings Ford back
-to zero. Each monthly review gets a dated snapshot and a recorded decision.
-Any eventual system approval would cover the paper review process.
-
-============================================================================
-4:45–5:15  SHOW
-Return to the live app for the vote request.
+If asked about the source checks, Tab 4 shows them under Material inputs
+and lineage. Keep the live stress results on screen for this speech.
 
 SAY
-I am asking for two decisions today. Retain the current paper benchmark for
-three monthly reviews. Defer approval of the system until the committee has
-the evidence to reconsider it.
+Suppose Ford falls 30 percent, VT falls 20 percent, and SGOV stays flat.
+The benchmark loses 7 percent. The candidate loses 7 and a half percent.
+That extra 50 basis points exceeds the 25-basis-point budget. These are
+illustrative one-period shocks. The AI raised the joint-stress question,
+and my review called for both total losses and the extra loss against
+the benchmark. Before approval, I want evidence for the shock sizes and
+an agreed total-loss limit. I also want a second reviewer to reproduce
+the run from the README and verify the historical quote and inherited
+interest estimate. About 70 percent of base industrial enterprise value
+comes from the years beyond our forecast, so I would review those
+long-term assumptions too.
+
+4 | 2:50 | SHOW WHAT WOULD REOPEN OR STOP A TRIAL
+OPEN TAB 2 | docs/decision-memo.md > Committee ask
+If the page opens at the top, press Cmd+F and search Committee ask,
+then press Esc. Point to the trial conditions and Return to 0% at the
+next paper review. The dashboard also has these under Committee brief >
+Committee conditions and reversal triggers.
+
+SAY
+At each monthly review, refresh the price and filings and save the decision.
+I would consider a paper trial of up to five percent Ford only when the
+low value is above the new price, base upside is at least 15 percent,
+extra loss is within 25 basis points, and the SGOV reserve is at least
+3 percent. The committee also needs to accept the joint stress and the
+analyst's diligence response. If any condition fails during a trial,
+bring Ford back to zero at the next paper review.
+
+5 | ABOUT 3:45 | ASK FOR TWO VOTES
+OPEN TAB 1 | Live dashboard > Committee brief
+Return to the top of Committee brief. Point to each decision card again.
+
+SAY
+I am asking you to keep the current paper benchmark for three monthly
+reviews and defer system-use approval until the verification and risk
+checks are complete. Thank you.
 
 AFTER RECORDING
-Upload as Unlisted or Public, enable captions, and correct the financial
-terms and numbers. Send the YouTube link and corrected spoken transcript.
+Upload as Unlisted or Public, correct captions, and save the spoken
+transcript as docs/transcript-video-3.txt. Add the video link, transcript,
+runtime, and evidence timestamps to the manifest.
