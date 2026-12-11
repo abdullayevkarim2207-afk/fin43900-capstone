@@ -1,112 +1,193 @@
-FIN43900 CAPSTONE — VIDEO 2 · TECHNICAL OVERVIEW · TARGET 6:00, MAXIMUM 10:00
-
-QUESTION ANSWERED
-Show how the corporate valuation changes the paper allocation decision and
-how the checks behave.
+FIN43900 CAPSTONE | VIDEO 2 | TECHNICAL WALKTHROUGH
+Aim for 6:00 to 7:00. Capstone maximum 10:00.
 
 BEFORE RECORDING
-1. Open the live app at http://127.0.0.1:8510 and run the saved $12.86 case.
-2. Put your camera in a corner and keep your face visible. Zoom in until
-   the scenario values and basis points are easy to read.
-3. Open these GitHub tabs in order:
-   README
-   https://github.com/abdullayevkarim2207-afk/fin43900-capstone/blob/main/README.md
-   Ford valuation
-   https://github.com/abdullayevkarim2207-afk/fin43900-capstone/blob/main/project1_fcff.py
-   Valuation-to-portfolio handoff
-   https://github.com/abdullayevkarim2207-afk/fin43900-capstone/blob/main/decision.py
-   AI review guard
-   https://github.com/abdullayevkarim2207-afk/fin43900-capstone/blob/main/ai_review.py
-   Validation and AI use
-   https://github.com/abdullayevkarim2207-afk/fin43900-capstone/blob/main/docs/validation-and-ai-use.md
-   Saved baseline
+- Keep your face visible in a corner. Enlarge the numbers and code.
+- Use the Chrome tabs below. Click Reset saved price in the app so the
+  Committee brief starts at $12.86 and shows 0% Ford.
+- Open Terminal. Paste: cd ~/fin43900/Capstone
+  Leave the existing Streamlit terminal running. Use a second Terminal
+  window or tab for the commands in this script.
+- Step 4 has two versions. Use the completed version only after you have
+  your own AI-closed prediction commit and saved before-and-after runs.
+  The pending version gives you an honest rehearsal if the record is
+  still open.
+
+CHROME TABS IN ORDER
+1. Live dashboard
+   http://127.0.0.1:8510/
+2. README.md, Run locally
+   https://github.com/abdullayevkarim2207-afk/fin43900-capstone/blob/main/README.md#run-locally
+3. visible-output.json, saved baseline
    https://github.com/abdullayevkarim2207-afk/fin43900-capstone/blob/main/visible-output.json
-4. When a passage asks for the AI result, open AI diligence and click
-   Replay saved manual review on the baseline. Name the actual
-   route and record your own disposition before describing it.
-5. Brackets are cues. Fill them in with what actually happened.
+4. project1_fcff.py, starting_industrial_fcff and equity_bridge
+   https://github.com/abdullayevkarim2207-afk/fin43900-capstone/blob/main/project1_fcff.py#L74
+5. decision.py, analyze and screen
+   https://github.com/abdullayevkarim2207-afk/fin43900-capstone/blob/main/decision.py#L45-L76
+6. portfolio.py, expected_return and reserve_eligible_weight
+   https://github.com/abdullayevkarim2207-afk/fin43900-capstone/blob/main/portfolio.py#L135-L167
+7. docs/changed-input-prediction.md, preparation template
+   https://github.com/abdullayevkarim2207-afk/fin43900-capstone/blob/main/docs/changed-input-prediction.md
+8. docs/validation-and-ai-use.md, Locked Changed-Input Record
+   https://github.com/abdullayevkarim2207-afk/fin43900-capstone/blob/main/docs/validation-and-ai-use.md#locked-changed-input-record
+9. ai_review.py, build_prompt and validate_review
+   https://github.com/abdullayevkarim2207-afk/fin43900-capstone/blob/main/ai_review.py#L28-L61
+10. This script, for reading beside the recording
+    https://github.com/abdullayevkarim2207-afk/fin43900-capstone/blob/main/docs/video-2-recording-script.txt
 
-============================================================================
-0:00–0:25  SHOW
-Face camera and app title. Keep the camera overlay on.
+If a GitHub file does not open, open Finder, press Shift+Cmd+G, and paste
+~/fin43900/Capstone. The Python files, README, and saved JSON are there.
+Open the docs folder for the prediction template and validation notes.
 
-SAY
-I used OpenAI Codex to help integrate the Python models, audit inputs and
-test the interface. The in-app AI helps prioritize committee diligence. The
-analysis and decision are mine. This is for education, not investment
-advice.
+1 | 0:00 | SHOW HOW A NEW USER REPRODUCES THE BASELINE
+OPEN TAB 2 | README.md > Run locally
+Point to the Python 3.13 setup and the Streamlit command. Switch to
+Terminal in Capstone and run this before or during the shot:
 
-============================================================================
-0:25–0:55  SHOW
-Show README startup command and historical reference date.
+    python3 decision.py > /tmp/ford-video2-baseline.json
+    cmp -s /tmp/ford-video2-baseline.json visible-output.json && echo "Saved baseline matches"
 
-SAY
-The README starts a local Streamlit app. It loads a saved historical Ford
-comparison price of 12 dollars and 86 cents, dated September 24, 2026. An
-edited price is marked hypothetical. I can reproduce the same baseline from
-the command line with python decision.py.
+OPEN TAB 3 | visible-output.json
+Point to price_reference_date, price, and the first few scenario rows.
 
-============================================================================
-0:55–2:20  SHOW
-Show starting_industrial_fcff, equity_bridge, and the app's Valuation tab.
-
-SAY
-The DCF starts with Ford's full-year adjusted cash flow guidance. It
-subtracts Ford Credit distributions and adds back an after-tax industrial
-interest proxy to model operating cash flow. Five annual cash flows and a
-terminal value give industrial enterprise value. The equity bridge adds
-excess Company cash and Ford Credit equity, then deducts Company debt,
-pension and other post-employment deficits, and noncontrolling interest.
-Ford Credit debt is already inside the separately valued financing business.
-About 70 percent of the base industrial enterprise value comes from terminal
-value.
-
-============================================================================
-2:20–3:45  SHOW
-Show screen and the scenario table. Highlight the low row and failed gate.
+OPEN TAB 1 | Live dashboard > Committee brief
+Point to $12.86, $18.21 base modeled value, and the 0% Ford paper ceiling.
 
 SAY
-The portfolio starts at 65 percent SGOV and 35 percent VT. The candidate
-moves five percentage points from VT to Ford. For each case, I divide the
-Ford valuation by the quote and subtract one. With VT and SGOV held flat,
-multiplying by the five-percent weight gives the incremental portfolio
-result. The low case is about 12 dollars and 29 cents. It produces roughly
-minus 22 basis points against the benchmark, inside the 25-basis-point
-budget. It still fails the separate entry condition because its modeled
-value is below the quote.
+I used OpenAI Codex to help connect the models and test the system.
+To reproduce the result, follow Run locally in the README. It shows how
+to create the Python environment, install dependencies, and start the
+Streamlit app. The numerical screen runs without credentials. The
+decision command reproduces the checked-in JSON exactly. The saved
+comparison price is 12 dollars and 86 cents per share, dated September
+24, 2026. At that price, the paper Ford ceiling is zero.
 
-============================================================================
-3:45–4:30  SHOW
-Enter zero in the price box and click Run screen. Restore 12.86 and rerun.
+2 | 0:55 | SHOW THE VALUATION INPUTS AND BRIDGE
+OPEN TAB 4 | project1_fcff.py
+Press Cmd+F and search starting_industrial_fcff. Then find equity_bridge.
+Point to where the Ford Credit distribution is removed from industrial
+cash flow and where Ford Credit equity is added separately.
 
-SAY
-This is the shared-input failure. A zero quote stops the screen and removes
-the action and allocation. The CLI tests also check negative and nonfinite
-inputs. When I restore the saved quote, the paper weight returns to zero and
-the baseline table is visible again.
-
-============================================================================
-4:30–5:30  SHOW
-Show request_review, validate_review and the record in AI diligence.
+OPEN TAB 1 | Live dashboard > Valuation
+Point to Forecast inputs, the Base enterprise-to-equity bridge, and
+the 18.21 dollars per share line.
 
 SAY
-The app sends the case and limitations to Purdue GenAI Studio or lets the
-reviewer paste a response through the manual protocol. The guard checks the
-JSON structure and evidence reference. Here is where the analyst records the
-independent evidence and the disposition. Until there is a reviewed
-diligence item, the app defers system-use approval. A confirmed or corrected
-item moves the system to Revise.
+Project 1 supplies Ford's low, base, and high values. The 2026 cash flow
+guidance and first-half Ford Credit distributions come from Ford's
+second-quarter filing. The equity bridge uses year-end 2025 balances.
+I subtract Ford Credit distributions and add an after-tax industrial
+interest estimate to get starting operating cash flow. I discount five
+years of projected cash flows and a terminal value. The bridge accounts
+for excess cash, Company debt, and other claims, then adds Ford Credit
+equity separately. Dividing by shares gives 18 dollars and 21 cents in
+the base case. About 70 percent of base industrial enterprise value
+comes from the terminal value, so long-term assumptions matter.
 
-============================================================================
-5:30–6:00  SHOW
-Open Portfolio risk and then Evidence. Show the stress and the run export.
+3 | 1:55 | FOLLOW ONE VALUE FROM THE CODE TO THE PORTFOLIO
+OPEN TAB 5 | decision.py
+Find def analyze to show how Ford values enter screen. Find def screen
+for value / price - 1 and low_value_floor.
+
+OPEN TAB 6 | portfolio.py
+Find def expected_return. Point to the weighted sum used by the screen.
+
+OPEN TAB 1 | Live dashboard > Committee brief
+Point to the Low row in Valuation scenarios and the failed Low value >
+comparison price gate. Then point to the 0% Ford paper ceiling.
 
 SAY
-Portfolio risk applies the same shocks to both portfolios. With Ford down
-thirty percent and VT down twenty percent, the candidate loses fifty basis
-points more than the benchmark. Those are illustrative moves. In Evidence,
-I can download the current run and trace the assumptions to the filings.
+The app passes one comparison price to decision.py. The decision code
+takes the three Ford values in U.S. dollars per share and divides each by
+the price, then subtracts one. It reuses Project 2's weighted-return
+calculation. The candidate moves five percentage points from VT to Ford
+and keeps SGOV at 65 percent. With VT and SGOV flat, the saved low case
+implies a Ford move of minus 4.46 percent and a portfolio effect of minus
+22.3 basis points. That passes the 25-basis-point loss limit. The low
+modeled value is about 12 dollars and 29 cents, below the quote, so the
+low-value rule keeps Ford at zero.
+
+4 | 2:55 | SHOW YOUR LOCKED BEFORE-AND-AFTER PRICE TEST
+OPEN TAB 8 | docs/validation-and-ai-use.md > Locked Changed-Input Record
+To prepare, use the template in Tab 7. Write and commit your own
+prediction with AI closed before running your chosen price. Keep the
+baseline and changed JSON, and record what matched your prediction,
+what differed, and why. Continue with the result only after that work.
+
+OPEN YOUR PREDICTION COMMIT AND BEFORE-AND-AFTER OUTPUTS
+Show the commit first. Point to the old and new prices in USD per share,
+the predicted direction and size, and the expected decision. Show the
+saved outputs from that same code revision. In Tab 1, replay the exact
+tested price if helpful. Click Run screen and show Hypothetical price,
+the Low row, the relevant gate, and Ford paper weight ceiling. Click
+Reset saved price before the next step.
+
+SAY IF YOUR LOCKED TEST IS COMPLETE
+With AI closed, I wrote and committed my prediction before running
+this test. I changed only the Ford price from 12 dollars and 86 cents
+to [your tested price]. I expected [your recorded prediction and why].
+The DCF values stayed fixed. The low-case move and portfolio effect were
+[your observed figures and units]. [Say which gate changed or held and
+what actually happened to the paper action or ceiling.] [Explain any
+mismatch, or why the result matched.] A trial would still need committee
+authorization and the risk checks.
+
+SAY IF YOU ARE REHEARSING AND THE RECORD IS PENDING
+The locked price test is still pending. The next section shows a
+separate check of how the app handles an invalid input.
+
+5 | ABOUT 4:10 | SHOW THE FAILURE CHECK AND JOINT STRESS
+OPEN TAB 1 | Live dashboard > Ford comparison price
+Enter 0 and click Run screen. Show the error. Click Reset saved price
+to restore $12.86 and confirm the 0% Ford paper ceiling.
+
+SAY
+A zero price stops the calculation before the app displays an allocation.
+Reset restores the saved decision. This check prevents one bad shared
+input from producing a misleading result.
+
+OPEN TAB 1 | Live dashboard > Portfolio risk > Joint stress
+Keep Use the valuation low case for Ford off. Enter Ford -30, VT -20,
+and SGOV 0. Click Apply stress. Point to Benchmark total return,
+Candidate total return, and Candidate minus benchmark.
+
+SAY
+These are illustrative shocks. Both portfolios receive the same moves.
+The benchmark loses seven percent and the candidate loses seven and a
+half percent. The extra 50 basis points breach the 25-basis-point limit.
+The isolated low-case result passed that limit with the other sleeves
+held flat. That is why I show both checks.
+
+6 | ABOUT 5:15 | SHOW THE AI GUARD AND SAVED EVIDENCE
+OPEN TAB 9 | ai_review.py
+Point to build_prompt, then validate_review. In Tab 1, open AI diligence
+and point to the Analyst disposition fields after replaying the saved
+manual review. Use the saved review already on screen if available.
+
+SAY
+The prompt gives the AI a defined evidence packet. It asks for a question,
+a reason, and an evidence ID. The code rejects invalid fields, unknown
+evidence IDs, and new numeric claims. The analyst checks the reasoning
+and records a disposition. An evidence-backed review can move system
+use to Revise. The finance rules control the portfolio weight.
+
+OPEN TERMINAL | From Capstone, show the verified test result
+Run before recording so the result is ready to show:
+
+    python3 -m unittest discover -s tests -v
+
+OPEN TAB 1 | Live dashboard > Evidence > Download current run
+Point to the download and the Ford filing links.
+
+SAY
+The tests cover known calculations, the price failure, and the AI guard.
+For one known answer, a 20 percent Ford move at a five-percent weight
+adds 100 basis points with the other sleeves flat. I can download the
+current run here for review. The original intraday quote still needs an
+independent source check, and the illustrative shocks need calibration
+before committee use.
 
 AFTER RECORDING
-Upload as Unlisted or Public, enable captions, and correct the financial
-terms and numbers. Send the YouTube link and corrected spoken transcript.
+Upload as Unlisted or Public, correct captions, and save the spoken
+transcript as docs/transcript-video-2.txt. Put the video and transcript
+links, runtime, and evidence timestamps in the manifest.
