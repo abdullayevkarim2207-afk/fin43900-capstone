@@ -22,8 +22,16 @@ OPEN THESE TABS
 5. Saved AI reply, raw output and builder's evidence check
    https://github.com/abdullayevkarim2207-afk/fin43900-capstone/blob/main/docs/ai-review-baseline.json#L6-L14
 
+IF A GITHUB FILE DOES NOT OPEN
+On your Mac, open Finder and press Shift+Cmd+G. Paste
+~/fin43900/Capstone/docs and press Return. Open these files in VS Code:
+- Tab 2 backup: decision-memo.md
+- Tab 4 backup: validation-and-ai-use.md
+- Tab 5 backup: ai-review-baseline.json
+The dashboard and Ford filing use the browser links above.
+
 1 | 0:00 | OPEN ON THE TWO DECISIONS
-DO / SHOW
+OPEN TAB 1 | Live dashboard > Committee brief
 Start on Committee brief. Point to Portfolio action, System use, and the
 0% Ford paper weight ceiling.
 
@@ -37,10 +45,9 @@ materials. The app uses AI to suggest a due diligence question. I own the
 analysis and recommendation. This is a paper exercise for education.
 
 2 | 0:40 | EXPLAIN HOW THE RESEARCH EVOLVED
-DO / SHOW
-Open the decision memo and point to the opening recommendation. The
-memo is your current position. Next you will show how the filing changed
-the model you carried over from Project 1.
+OPEN TAB 2 | docs/decision-memo.md
+Find Meridian Foundation Reserve committee memo. Point to the first
+paragraph, labeled Recommendation for analyst review.
 
 SAY
 The memo records my current recommendation and the checks I still need
@@ -55,33 +62,46 @@ I checked the inherited inputs against a filing and found an assumption
 that needed updating.
 
 3 | 1:25 | SHOW THE FILING AND WHAT CHANGED
-DO / SHOW
-In the SEC tab, press Cmd+F and search "Ford Credit distributions".
+OPEN TAB 3 | Ford Q2 2026 Form 10-Q (f-20260630.htm), page 61
+Press Cmd+F and search "Ford Credit distributions".
 Press Esc. On page 61, keep the cash flow reconciliation heading with
 ($M), the row name, and the First Half 2026 column on screen. Point to
-1,875 in the rightmost column. Switch to Project 1 source correction in
-the validation notes, then click Valuation in the app. Point to Credit
-distributions under Forecast inputs and the base value per share.
+1,875 in the rightmost column.
 
 SAY
 In Ford's second-quarter 2026 filing, this column shows 1,875 million
-dollars in Ford Credit distributions in the first half. The earlier
-full-year assumptions were 1,700 million in the base case and 1,500
-million in the high case. The filing showed that both amounts were
+dollars in Ford Credit distributions in the first half.
+
+OPEN TAB 4 | docs/validation-and-ai-use.md
+Find the heading Project 1 source correction. Point to the previous
+full-year assumptions of 1,700M and 1,500M and the revised 1,875M.
+
+SAY
+The earlier full-year assumptions were 1,700 million in the base case
+and 1,500 million in the high case. The filing showed that both amounts were
 already too low. I updated both cases to the reported first-half amount
 and assumed zero additional second-half distributions. In the model I
 subtract those distributions to estimate cash flow from the industrial
 business. Base value came down from 18 dollars and 80 cents to 18 dollars
-and 21 cents. The low case stayed at about 12 dollars and 29 cents, below
+and 21 cents.
+
+OPEN TAB 1 | Live dashboard > Valuation
+Under Forecast inputs, show the Credit distributions row. Then click
+Committee brief to show the $12.29 Low case, the $12.86 comparison price,
+and the failed Low value > comparison price gate.
+
+SAY
+The low case stayed at about 12 dollars and 29 cents, below
 the saved September 24 price of 12 dollars and 86 cents. The low-value
 entry rule kept the Ford paper weight at zero.
 
 4 | 2:30 | SHOW THE AI ANSWER AND WHY YOU CHOSE MODIFY
-DO / SHOW
+OPEN TAB 1 | Live dashboard > AI diligence
 Open AI diligence. Use your completed review if it is visible. Otherwise,
 click Replay saved manual review. Expand Manual review prompt and input,
 then collapse it and point to Evidence PORTFOLIO and the saved question.
-The JSON tab also shows the exact response in raw_output.
+Tab 5, docs/ai-review-baseline.json, also shows the exact response on
+line 6 under raw_output.
 
 SAY
 This is a saved OpenAI Codex response. This run used the manual route
@@ -89,7 +109,7 @@ because the Purdue route lacked credentials. The AI wanted to know what
 would happen if Ford and VT fell at the same time. I checked the math
 myself, and the results matched the dashboard.
 
-DO / SHOW
+OPEN TAB 1 | Live dashboard > Portfolio risk > Joint stress
 Click Portfolio risk. Leave Use the valuation low case for Ford off.
 Enter -30 for Ford, -20 for VT, and 0 for SGOV. Click Apply stress. Point
 to the two total returns and the Candidate minus benchmark figure.
@@ -105,7 +125,7 @@ Ford portfolio lost 7.5%. The additional loss of 50 basis points is
 twice our risk limit. That's why I modified the question to help the
 committee better evaluate the risk before making a decision.
 
-DO / SHOW
+OPEN TAB 1 | Live dashboard > AI diligence > Analyst disposition
 Return to AI diligence. Point to Modify under Analyst disposition and
 show the reason and revised question you entered. If the session is fresh,
 enter your completed answers in the two fields and click outside the
@@ -121,7 +141,7 @@ Revise before committee use, and the paper allocation stays at zero
 percent Ford.
 
 5 | ABOUT 4:25 | CLOSE WITH WHAT WOULD CHANGE THE DECISION
-DO / SHOW
+OPEN TAB 1 | Live dashboard > Committee brief
 Return to Committee brief. Point to the two decisions. Expand Committee
 conditions and reversal triggers if time allows.
 
