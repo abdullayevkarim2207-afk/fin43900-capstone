@@ -51,6 +51,27 @@ The example resolves the ambiguity between an absolute loss and a
 relative shortfall. For formal use, the committee must still accept the
 source and scale of the shocks and set its absolute loss tolerance.
 
+### Video 2 price demonstration
+
+Codex prepared and verified this example for the walkthrough. It changes
+the comparison price in USD per share and holds the three DCF values fixed.
+The figures below reproduce from `python3 decision.py` and
+`python3 decision.py --price 12.25` in the same code version.
+
+| Result | Saved baseline | Hypothetical comparison |
+|---|---:|---:|
+| Ford comparison price | $12.86 | $12.25 |
+| Low modeled value per share | $12.29 | $12.29 |
+| Low-case Ford price move | −4.46% | +0.30% |
+| Low-case portfolio impact relative to benchmark | −22.3 bp | +1.5 bp |
+| Low-value entry gate | Fail | Pass |
+| Ford paper weight ceiling | 0% | 5% |
+
+The remaining finance gates pass in both runs. The hypothetical screen
+permits consideration of a paper trial subject to committee authorization
+and risk review. Resetting the dashboard restores the saved baseline.
+The independent prediction and its run belong in the record below.
+
 ## Locked Changed-Input Record
 
 **Pending. Complete before running the chosen single-input shock.** This

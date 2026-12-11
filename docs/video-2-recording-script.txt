@@ -8,10 +8,9 @@ BEFORE RECORDING
 - Open Terminal. Paste: cd ~/fin43900/Capstone
   Leave the existing Streamlit terminal running. Use a second Terminal
   window or tab for the commands in this script.
-- Step 4 has two versions. Use the completed version only after you have
-  your own AI-closed prediction commit and saved before-and-after runs.
-  The pending version gives you an honest rehearsal if the record is
-  still open.
+- Step 4 demonstrates a verified hypothetical $12.25 price with AI
+  assistance. The separate course-required Locked Changed-Input Record
+  is still pending in the repository.
 
 CHROME TABS IN ORDER
 1. Live dashboard
@@ -28,8 +27,8 @@ CHROME TABS IN ORDER
    https://github.com/abdullayevkarim2207-afk/fin43900-capstone/blob/main/portfolio.py#L135-L167
 7. docs/changed-input-prediction.md, preparation template
    https://github.com/abdullayevkarim2207-afk/fin43900-capstone/blob/main/docs/changed-input-prediction.md
-8. docs/validation-and-ai-use.md, Locked Changed-Input Record
-   https://github.com/abdullayevkarim2207-afk/fin43900-capstone/blob/main/docs/validation-and-ai-use.md#locked-changed-input-record
+8. docs/validation-and-ai-use.md, Video 2 price demonstration
+   https://github.com/abdullayevkarim2207-afk/fin43900-capstone/blob/main/docs/validation-and-ai-use.md#video-2-price-demonstration
 9. ai_review.py, build_prompt and validate_review
    https://github.com/abdullayevkarim2207-afk/fin43900-capstone/blob/main/ai_review.py#L28-L61
 10. This script, for reading beside the recording
@@ -107,7 +106,7 @@ implies a Ford move of minus 4.46 percent and a portfolio effect of minus
 modeled value is about 12 dollars and 29 cents, below the quote, so the
 low-value rule keeps Ford at zero.
 
-4 | 2:55 | SHOW YOUR LOCKED BEFORE-AND-AFTER PRICE TEST
+4 | 2:55 | SHOW THE BEFORE-AND-AFTER PRICE DEMONSTRATION
 OPEN TAB 1 | Live dashboard > Committee brief
 On the saved run, point to the $12.86 comparison price and the $12.29
 Low valuation. The saved JSON in Tab 3 shows the same figures.
@@ -122,33 +121,25 @@ portfolio impact. I wanted to see if a cheaper price would be enough
 to consider adding Ford. The candidate still has to pass the risk
 and entry checks.
 
-OPEN TAB 8 | docs/validation-and-ai-use.md > Locked Changed-Input Record
-To prepare, use the template in Tab 7. Write and commit your own
-prediction with AI closed before running your chosen price. Keep the
-baseline and changed JSON, and record what matched your prediction,
-what differed, and why. Continue with the result only after that work.
+OPEN TAB 1 | Live dashboard > Ford comparison price
+Replace $12.86 with 12.25 and click Run screen. Point to Hypothetical
+price, the unchanged $12.29 Low value, the Low row's +1.5 bp portfolio
+effect, the low-value gate now marked Pass, and the 5% paper ceiling.
+Tab 8 has the side-by-side figures and commands if you want to show
+both cases together.
 
-OPEN YOUR PREDICTION COMMIT AND BEFORE-AND-AFTER OUTPUTS
-Show the commit first. Point to the old and new prices in USD per share,
-the predicted direction and size, and the expected decision. Show the
-saved outputs from that same code revision. In Tab 1, replay the exact
-tested price if helpful. Click Run screen and show Hypothetical price,
-the Low row, the relevant gate, and Ford paper weight ceiling. Click
-Reset saved price before the next step.
+SAY
+I used Codex to help prepare and verify this example. I changed only
+the comparison price, from 12 dollars and 86 cents to 12 dollars and
+25 cents. The low valuation stayed at 12 dollars and 29 cents. The
+low-case portfolio effect moved from minus 22.3 basis points to plus
+1.5. The low value now clears the price, so that gate passes and the
+screen allows consideration of a paper trial up to five percent.
+Committee approval and the joint-stress checks are still required.
+The separate locked prediction record is still pending.
 
-SAY IF YOUR LOCKED TEST IS COMPLETE
-With AI closed, I wrote and committed my prediction before running
-this test. I changed only the Ford price from 12 dollars and 86 cents
-to [your tested price]. I expected [the size of the change and the
-decision effect in your dated prediction]. The DCF values stayed fixed.
-The low-case Ford move and portfolio effect were [your observed figures
-and units]. [Say which gate changed or held and what happened to the
-paper action or ceiling.] [Explain how the result compared with your
-prediction.] A trial would still need committee authorization.
-
-SAY IF YOU ARE REHEARSING AND THE RECORD IS PENDING
-The locked price test is still pending. The next section shows a
-separate check of how the app handles an invalid input.
+OPEN TAB 1 | Live dashboard > Reset saved price
+Click Reset saved price. Confirm $12.86 and 0% before Step 5.
 
 5 | ABOUT 4:10 | SHOW THE FAILURE CHECK AND JOINT STRESS
 OPEN TAB 1 | Live dashboard > Ford comparison price
