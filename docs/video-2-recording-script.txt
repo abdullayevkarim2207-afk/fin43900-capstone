@@ -108,6 +108,20 @@ modeled value is about 12 dollars and 29 cents, below the quote, so the
 low-value rule keeps Ford at zero.
 
 4 | 2:55 | SHOW YOUR LOCKED BEFORE-AND-AFTER PRICE TEST
+OPEN TAB 1 | Live dashboard > Committee brief
+On the saved run, point to the $12.86 comparison price and the $12.29
+Low valuation. The saved JSON in Tab 3 shows the same figures.
+
+SAY
+For this test, I wanted to see how changing Ford's stock price would
+affect my paper portfolio decision while keeping the valuation fixed.
+The saved price was 12 dollars and 86 cents per share. The saved low-case
+valuation was 12 dollars and 29 cents. I expected a lower price to
+reduce the downside in the isolated Ford check and improve the
+portfolio impact. I wanted to see if a cheaper price would be enough
+to consider adding Ford. The candidate still has to pass the risk
+and entry checks.
+
 OPEN TAB 8 | docs/validation-and-ai-use.md > Locked Changed-Input Record
 To prepare, use the template in Tab 7. Write and commit your own
 prediction with AI closed before running your chosen price. Keep the
@@ -125,12 +139,12 @@ Reset saved price before the next step.
 SAY IF YOUR LOCKED TEST IS COMPLETE
 With AI closed, I wrote and committed my prediction before running
 this test. I changed only the Ford price from 12 dollars and 86 cents
-to [your tested price]. I expected [your recorded prediction and why].
-The DCF values stayed fixed. The low-case move and portfolio effect were
-[your observed figures and units]. [Say which gate changed or held and
-what actually happened to the paper action or ceiling.] [Explain any
-mismatch, or why the result matched.] A trial would still need committee
-authorization and the risk checks.
+to [your tested price]. I expected [the size of the change and the
+decision effect in your dated prediction]. The DCF values stayed fixed.
+The low-case Ford move and portfolio effect were [your observed figures
+and units]. [Say which gate changed or held and what happened to the
+paper action or ceiling.] [Explain how the result compared with your
+prediction.] A trial would still need committee authorization.
 
 SAY IF YOU ARE REHEARSING AND THE RECORD IS PENDING
 The locked price test is still pending. The next section shows a
